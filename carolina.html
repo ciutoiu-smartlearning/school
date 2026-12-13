@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pregătire EN 2027 – Carolina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, încurajator, ca un caiet bine ținut – pentru o elevă de 14 ani, zilnic, pe tabletă.
+   IDEA: caietul de matematică cu pătrățele, cu marginea roșie și corecturile cu pixul roșu ale profesoarei.
+   PICTURE: grila de azi ocupă ecranul – fiecare item este o pagină de caiet, cu variantele A–D mari.
+   COLOUR and TYPE: hârtie albă cu pătrățele albastre, cerneală bleumarin, pix roșu pentru corecturi, verde pentru „corect”; Atkinson Hyperlegible + Caveat (scris de mână).
+   LAYOUT: o coloană de max. 760px, bară de secțiuni jos (la îndemâna degetului mare), butoane de min. 56px. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#FBFCFE,#121A2B);--grid:light-dark(#E2E9F3,#1D2840);--sheet:light-dark(#FFFFFF,#18223A);
+  --ink:light-dark(#1E2A5A,#E4E9F5);--soft:light-dark(#4F5B7D,#A9B3CC);--line:light-dark(#D3DCEA,#2C3A58);
+  --red:light-dark(#CF3434,#FF7D72);--redbg:light-dark(#FCEBEA,#3E2328);--ok:light-dark(#1E8457,#5CCB97);--okbg:light-dark(#E5F4EC,#1B3A2E);
+  --blue:light-dark(#2E58B8,#86A8F2);--bluebg:light-dark(#E8EEFA,#22314F);--amber:light-dark(#9A5B00,#F0B85A);--amberbg:light-dark(#FFF3DB,#3A2E17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(84px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:34px}h2{font-size:24px}h3{font-size:20px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top);margin-top:calc(-1 * env(safe-area-inset-top))}
+.top .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font-weight:700;font-size:20px}
+.brand span{color:var(--soft);font-weight:400}
+.saved{font-size:17px;padding:6px 12px;border-radius:999px;background:var(--okbg);color:var(--ok);font-weight:700;white-space:nowrap;transition:opacity .4s}
+.saved.wait{background:var(--bluebg);color:var(--blue)}
+.saved.warn{background:var(--amberbg);color:var(--amber)}
+.saved.bad{background:var(--redbg);color:var(--red)}
+.banner{background:var(--red);color:#fff;padding:14px 20px;font-weight:700;font-size:18px;text-align:center}
+</style>
+<header class="top">
+  <div class="in">
+    <div class="brand">EN 2027 <span>· Carolina</span></div>
+    <div class="saved wait" id="saveChip" role="status" aria-live="polite">Se încarcă…</div>
+  </div>
+  <div class="banner" id="banner" hidden>Atenție: progresul NU se salvează pe acest dispozitiv. Deschide aplicația din iconița de pe ecran, nu în modul privat, și spune-i tatălui.</div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:22px 20px 30px}
+.card{background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;position:relative}
+.card.margin{padding-left:34px}
+.card.margin::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+.lead{color:var(--soft);margin:6px 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 22px;border-radius:14px;border:0;
+  background:var(--ink);color:var(--sheet);font-weight:700;font-size:19px;cursor:pointer;text-align:center;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.small{width:auto;min-height:48px;font-size:18px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.muted{color:var(--soft)}
+.pill{display:inline-block;font-size:17px;font-weight:700;padding:2px 10px;border-radius:8px;background:var(--bluebg);color:var(--blue);white-space:nowrap}
+.pill.sem{background:var(--amberbg);color:var(--amber)}
+.pill.okp{background:var(--okbg);color:var(--ok)}
+.pill.weak{background:var(--redbg);color:var(--red)}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+.grp{font-size:20px;font-weight:700;margin:26px 0 10px}
+</style>
+
+<main>
+<style>
+.sbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sheet);border:2px solid var(--line);border-radius:16px;padding:6px;margin:0 0 18px}
+.sbar button{min-height:52px;border:0;border-radius:11px;background:transparent;font-weight:700;font-size:19px;cursor:pointer;color:var(--soft)}
+.sbar button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+</style>
+<div class="sbar" id="subjBar" role="group" aria-label="Materia" hidden>
+  <button type="button" data-s="mate">Matematică</button>
+  <button type="button" data-s="rom">Română</button>
+</div>
+<!-- ============ AZI ============ -->
+<section id="v-azi">
+<style>
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.count div{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.count b{display:block;font-size:34px;line-height:1.1}
+.plan{display:grid;gap:12px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--sheet);border:2px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;min-height:76px;width:100%}
+.task .box{width:34px;height:34px;border-radius:8px;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:22px;font-weight:700}
+.task.done{border-color:var(--ok)}
+.task.done .box{border-color:var(--ok);background:var(--ok);color:#fff}
+.task b{display:block;font-size:20px}
+.task .go{font-weight:700;color:var(--blue);white-space:nowrap}
+</style>
+  <h1 id="hello">Bună, Carolina!</h1>
+  <p class="lead" id="todayLine"></p>
+  <div class="count">
+    <div><b id="dSim"></b><span class="muted">zile până la simulare (16–17 martie)</span></div>
+    <div><b id="dEn"></b><span class="muted">zile până la EN (22 iunie)</span></div>
+  </div>
+  <style>
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+  .tile{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:132px;padding:18px;border-radius:18px;border:0;cursor:pointer;text-align:left;color:#fff}
+  .tile b{font-size:22px;line-height:1.15;overflow-wrap:anywhere}.tile span{font-size:17px;opacity:.9}
+  .tile.m{background:#2E58B8}.tile.r{background:#B8336A}.tile.fo{background:#1E8457}.tile.si{background:#C2410C}
+  .tile .ic{font-size:34px;font-weight:700;line-height:1;margin-bottom:auto;opacity:.95}
+  @media (max-width:700px){.tiles{grid-template-columns:1fr 1fr}.tile{min-height:110px}}
+  </style>
+  <div class="tiles">
+    <button class="tile m" type="button" id="tMate"><span class="ic">π</span><b>Matematică</b><span>grile, capitole, teste</span></button>
+    <button class="tile r" type="button" id="tRom"><span class="ic">Ăă</span><b>Română</b><span>gramatică pe capitole</span></button>
+    <button class="tile fo" type="button" id="tForm"><span class="ic">√</span><b>Formule</b><span>fișe și test de formule</span></button>
+    <button class="tile si" type="button" id="tSim"><span class="ic">△</span><b>Formule simulare</b><span>60 de întrebări, toate formulele de geometrie</span></button>
+  </div>
+  <div class="card margin" id="simBox" hidden style="border-color:var(--red)">
+    <h2 id="simTitle">Simularea județeană la matematică</h2>
+    <p class="muted" style="margin:6px 0 14px">Formulele și calculele rapide care apar la grilă. Începe cu testul general de 25 de minute; celelalte două sunt în plus, dacă ai timp.</p>
+    <div style="display:grid;gap:10px"><button class="btn" type="button" id="simZ"></button><button class="btn ghost" type="button" id="simF"></button><button class="btn ghost" type="button" id="simA"></button></div>
+  </div>
+  <div class="card margin" id="expRemind" hidden style="border-color:var(--amber)">
+    <h2>A trecut o săptămână</h2>
+    <p class="muted" style="margin:6px 0 14px">Fă exportul rezultatelor și trimite textul tatălui, ca să nu se piardă nimic din ce ai lucrat.</p>
+    <a class="btn" href="#parinte">Mergi la export</a>
+  </div>
+  <h2 style="margin:6px 0 12px">Planul de azi · 20–30 de minute</h2>
+  <div class="plan" id="plan"></div>
+  <div class="card" style="margin-top:18px">
+    <h3>Săptămâna aceasta</h3>
+    <p class="muted" id="weekLine" style="margin:6px 0 0"></p>
+  </div>
+</section>
+
+<!-- ============ FORMULE ============ -->
+<section id="v-formule" hidden>
+<style>
+.search{width:100%;font-size:19px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--sheet);min-height:56px}
+details.ch{background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;margin:0 0 12px}
+details.ch>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:60px;font-weight:700;font-size:19px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary::after{content:"+";font-size:26px;color:var(--soft)}
+details.ch[open]>summary::after{content:"−"}
+.fl{padding:0 18px 12px}
+.f{border-top:1.5px dashed var(--line);padding:14px 0}
+.f .t{font-weight:700}
+.f .fx{font-size:20px;margin:4px 0;color:var(--ink)}
+.f .ex{color:var(--soft)}
+.f .ex::before{content:"Exemplu: ";font-weight:700;color:var(--blue)}
+.hit .t::after{content:attr(data-ch);display:block;font-weight:400;color:var(--soft);font-size:17px}
+</style>
+  <h1 id="fTitle">Formule</h1>
+  <p class="lead" id="fLead"></p>
+  <div id="fTest" hidden style="margin:0 0 14px"><button class="btn" type="button" id="fTestBtn">Testează-te: 10 întrebări doar din formule</button></div>
+  <input class="search" id="fsearch" type="search" placeholder="Caută…" aria-label="Caută în fișe" autocomplete="off">
+  <div id="fresults" style="margin-top:16px"></div>
+</section>
+
+<!-- ============ LECȚIE ============ -->
+<section id="v-lectie" hidden>
+<style>
+.lhead .pill{margin-right:6px}
+.lb{background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.lb h3{margin:0 0 6px;font-size:20px}
+.lb.rule{border-left:6px solid var(--blue)}
+.lb.trap{border-left:6px solid var(--red);background:var(--redbg)}
+.lb.trap h3::before{content:"⚠ Capcană · ";color:var(--red)}
+.lb.exam{border-left:6px solid var(--amber);background:var(--amberbg)}
+.lb.exam h3{color:var(--amber)}
+.lb table{font-size:17px}.lb td,.lb th{padding:8px 6px}
+.wd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wd .c{display:grid;grid-template-rows:auto auto;gap:4px;text-align:center;min-width:44px}
+.wd .l{font-size:26px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;background:var(--paper)}
+.wd .s{font-size:18px;border-radius:10px;padding:2px 6px;background:var(--okbg);color:var(--ok);font-weight:700;min-height:30px}
+.wd .s.z{background:transparent;color:var(--red);text-decoration:line-through}
+.wd.hide .s{visibility:hidden}
+.dg{display:grid;gap:10px}
+.dg-top{justify-self:center;font-weight:700;font-size:22px;padding:6px 18px;border:2px solid var(--ink);border-radius:999px}
+.dg-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.dg-box{border:2px solid var(--line);border-radius:14px;padding:12px;font-weight:700;font-size:18px;background:var(--paper)}
+.dg-box small{display:block;font-weight:400;color:var(--soft);font-size:16px;margin:4px 0}
+.dg-box em{display:block;font-style:normal;font-weight:400;font-size:17px}
+.dg-box.b{border-color:var(--blue)}.dg-box.g{border-color:var(--ok)}.dg-box.r{border-color:var(--red)}
+.dg-col{display:grid;gap:8px}
+.dg-line{border-left:5px solid var(--line);padding:6px 12px;background:var(--paper);border-radius:8px}
+.dg-line.b{border-color:var(--blue)}.dg-line.g{border-color:var(--ok)}.dg-line.r{border-color:var(--red)}
+.dg-q{font-size:18px}
+.frz{display:grid;gap:8px}
+.frz .pp{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.frz .pp b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:8px;background:var(--ink);color:var(--sheet);font-size:16px}
+.frz .pp.no{border-style:dashed;color:var(--soft)}
+.frz .pp .to{color:var(--soft);font-size:16px}
+.tryq .o{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);cursor:pointer;min-height:48px;font-size:18px}
+.tryq .o.right{border-color:var(--ok);background:var(--okbg)}.tryq .o.wrong{border-color:var(--red);background:var(--redbg)}
+.lb .hid{margin-top:8px}
+.lessons{display:grid;gap:10px}
+/* ---- lecția pas cu pas ---- */
+#v-lectie{--acc:#2E58B8;--accbg:#EAF0FF}
+#v-lectie.L-fon{--acc:#0B8F83;--accbg:#E2F6F3}#v-lectie.L-voc{--acc:#2F8A3C;--accbg:#E7F5E8}#v-lectie.L-mor{--acc:#6B46C9;--accbg:#F0EBFD}#v-lectie.L-sin{--acc:#C85A12;--accbg:#FFF0E3}
+.step-b .tryq h3,.step-b .lb.trap>h3:first-child:empty{display:none}
+.step-b .tryq+.tryq{border-top:2px dashed #E8E1D3;padding-top:14px}
+.ls-top{position:sticky;top:64px;z-index:5;background:#FFFDF8;padding:8px 0 10px;margin:0 -4px}
+.ls-bar{height:12px;border-radius:6px;background:#E9E4DA;overflow:hidden}.ls-bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .35s}
+.ls-meta{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#5B6178;margin-top:6px}
+.ls-stars{font-weight:700;color:#B7791F}
+.hero{border-radius:22px;padding:22px 20px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 65%,#fff));color:#fff;margin:6px 0 16px;position:relative;overflow:hidden}
+.hero .ic{font-size:54px;line-height:1;position:absolute;right:14px;top:12px;opacity:.9}
+.hero h1{color:#fff;margin:6px 0 8px;font-size:28px;padding-right:60px}
+.hero p{margin:0;font-size:18px;opacity:.95}
+.hero .tags span{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;margin:0 6px 6px 0;font-size:15px;font-weight:700}
+.goals{background:#fff;border:2px solid var(--accbg);border-radius:18px;padding:14px 18px;margin:0 0 16px}
+.goals h3{margin:0 0 8px;color:var(--acc)}
+.goals li{margin:6px 0}
+.step{border-radius:22px;background:#fff;box-shadow:0 6px 22px rgba(40,30,10,.08);border:2px solid #EFE9DD;overflow:hidden;animation:stepIn .35s ease;margin:0 0 16px}
+@keyframes stepIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.step-h{display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:800;font-size:19px;color:#fff}
+.step-h .n{background:rgba(255,255,255,.25);border-radius:999px;padding:0 10px;font-size:15px}
+.step-b{padding:16px 18px}
+.st-learn .step-h{background:var(--acc)}
+.st-map .step-h{background:#5A4FCF}
+.st-example .step-h{background:#1F8FB8}
+.st-trap .step-h{background:#D9443A}.st-trap{border-color:#F6C9C4}
+.st-exam .step-h{background:#C98A12}.st-exam{border-color:#F3DFAE}
+.st-check .step-h{background:#2B9A5A}
+.step-b .lb{border:0;padding:0;margin:0 0 14px;background:transparent;box-shadow:none}
+.step-b .lb.rule,.step-b .lb.trap,.step-b .lb.exam{border:0;background:transparent;padding:0}
+.step-b .lb.trap h3::before{content:""}
+.step-b .lb h3{font-size:21px;color:#1E2A5A}
+.step-b>.lb:last-child{margin-bottom:0}
+.step-b b{color:var(--acc)}.st-trap .step-b b{color:#C0392B}
+.step-b table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px}
+.step-b th{background:var(--accbg);color:#1E2A5A;text-align:left}
+.step-b tr:nth-child(even) td{background:#FAF7F1}
+.ls-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:6px 0 12px}
+.ls-nav .btn{min-height:58px}
+.ls-nav .go,#v-lectie .btn.go{background:var(--acc)}
+.ls-hint{font-size:16px;color:#5B6178;text-align:center;margin:0 0 10px}
+.dots-l{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+.dots-l button{width:14px;height:14px;border-radius:50%;border:0;background:#E3DDD0;padding:0;cursor:pointer}
+.dots-l button.on{background:var(--acc);transform:scale(1.3)}.dots-l button.done{background:color-mix(in srgb,var(--acc) 45%,#fff)}
+.fin{text-align:center}
+.fin .big{font-size:64px;line-height:1}
+.sum{text-align:left;background:var(--accbg);border-radius:16px;padding:12px 18px;margin:12px 0}
+.sum li{margin:6px 0}
+.ls-mode{background:none;border:0;color:var(--acc);font-weight:700;font-size:16px;cursor:pointer;text-decoration:underline;padding:6px}
+.tryq .o.right{animation:pop .4s}
+/* ---- jocul rapid ---- */
+.gm-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:4px 0 10px;font-size:18px}
+.gm-card{background:#fff;border-radius:24px;box-shadow:0 8px 26px rgba(40,30,10,.10);border:3px solid var(--accbg);padding:26px 18px;text-align:center;font-size:26px;font-weight:700;min-height:120px;display:grid;place-items:center;animation:stepIn .3s ease}
+.gm-card b{color:var(--acc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.gm-card.ok{border-color:#2B9A5A;background:#E8F7EE}.gm-card.bad{border-color:#D9443A;background:#FDECEA;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.gm-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.gm-bins button{min-height:70px;border-radius:16px;border:0;font-size:19px;font-weight:700;color:#fff;cursor:pointer;padding:8px 10px}
+.gm-bins button:nth-child(1){background:#2E7FD0}.gm-bins button:nth-child(2){background:#8A4FD3}.gm-bins button:nth-child(3){background:#E0782A}.gm-bins button:nth-child(4){background:#1F9A82}.gm-bins button:nth-child(5){background:#C2457A}
+.gm-bins button.hit{outline:5px solid #FFD54A}
+.gm-tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.gm-tf button{min-height:80px;border-radius:18px;border:0;font-size:22px;font-weight:800;cursor:pointer;color:#fff}
+.gm-tf .t{background:#2B9A5A}.gm-tf .f{background:#D9443A}
+.gm-why{min-height:30px;text-align:center;font-size:18px;margin:0 0 8px}
+.gm-streak{color:#E0782A}
+@keyframes pop{50%{transform:scale(1.04)}}
+.lcard{background:var(--sheet);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.lcard .row .btn{min-height:50px;font-size:18px}
+</style>
+  <div id="lessonBox"></div>
+</section>
+
+<!-- ============ GRILĂ ============ -->
+<section id="v-grila" hidden>
+<style>
+.subj{display:grid;gap:14px}
+.subj button{text-align:left;background:var(--sheet);border:2px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;min-height:110px}
+.subj button b{display:block;font-size:24px;margin-bottom:4px}
+</style>
+  <h1 id="gTitle">Grilă rapidă</h1>
+  <p class="lead" id="gLead">6 itemi cu variante A–D. Fiecare se rezolvă în 1–2 minute; explicația apare după răspuns.</p>
+  <div class="subj" id="subjBtns"></div>
+</section>
+
+<!-- ============ CAPITOLE ============ -->
+<section id="v-capitole" hidden>
+<style>
+.chl{display:grid;gap:10px}
+.chb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;text-align:left;background:var(--sheet);border:2px solid var(--line);border-radius:16px;padding:14px 18px;cursor:pointer;width:100%;min-height:84px}
+.chb b{font-size:19px}
+.chb .meter{grid-column:1/-1}
+.chb .st{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:17px}
+</style>
+  <h1>Antrenament pe capitol</h1>
+  <p class="lead">10 itemi din capitolul ales. Capitolul e <b>stăpânit</b> când faci cel puțin 80% de două ori, în zile diferite.</p>
+  <div id="chList"></div>
+</section>
+
+<!-- ============ GREȘELI ============ -->
+<section id="v-greseli" hidden>
+  <h1>Greșelile mele</h1>
+  <p class="lead">Fiecare item greșit revine după 1 zi, apoi după 3 și după 7 zile. Iese din listă când îl rezolvi corect de două ori la rând.</p>
+  <div id="gresBox"></div>
+</section>
+
+<!-- ============ PĂRINTE ============ -->
+<section id="v-parinte" hidden>
+<style>
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:10px 8px;border-bottom:1.5px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--soft);font-weight:700}
+td.n{text-align:right;white-space:nowrap}
+.tog{width:52px;height:32px;border-radius:16px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.tog[aria-pressed=true]{background:var(--ok)}.tog[aria-pressed=true]::after{left:24px}
+textarea{width:100%;min-height:150px;font-size:17px;line-height:1.4;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)}
+.scroll{overflow-x:auto}
+.status{padding:12px 14px;border-radius:12px;background:var(--okbg);margin:10px 0}
+.status.warn{background:var(--amberbg)}.status.bad{background:var(--redbg)}
+ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin:4px 0}
+</style>
+  <h1>Pentru părinte</h1>
+  <p class="lead">Progresul pe capitole, capitolele slabe, exportul și importul rezultatelor.</p>
+  <div class="card" id="saveInfo"></div>
+  <div class="card">
+    <h2>Pe scurt</h2>
+    <p id="parSummary" style="margin:8px 0 0"></p>
+    <div id="weakBox" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h2>Matematică – progresul pe capitole</h2>
+    <p class="muted" style="margin:6px 0 10px">Procent = ultimele 30 de răspunsuri din capitol. Sub 70% e capitol slab. Comutatorul „Predat” scoate sau pune capitolul în grila zilnică.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Capitol</th><th class="n">Corect</th><th class="n">Răspunsuri</th><th>Stare</th><th>Predat</th></tr></thead>
+      <tbody id="parTableM"></tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>Română (gramatică) – progresul pe capitole</h2>
+    <p class="muted" style="margin:6px 0 10px">Include și testele date pe laptop înainte de aplicație.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Capitol</th><th class="n">Corect</th><th class="n">Răspunsuri</th><th>Stare</th><th>Predat</th></tr></thead>
+      <tbody id="parTableR"></tbody>
+    </table></div>
+    <div id="histBox" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>📤 Exportă rezultatele</h2>
+    <p class="muted" style="margin:6px 0 12px">O dată pe săptămână: apasă butonul, copiază textul și trimite-l tatălui pe WhatsApp. Tata îl lipește în chatul din proiectul Carolinei, iar Claude actualizează aplicația.</p>
+    <button class="btn" id="expBtn" type="button">📤 Exportă rezultatele</button>
+    <div id="expBox" hidden style="margin-top:12px">
+      <textarea id="expText" readonly aria-label="Textul exportat"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="copyBtn" type="button">Copiază textul</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Importă rezultatele</h2>
+    <p class="muted" style="margin:6px 0 12px">Lipește aici un text exportat (de pe alt dispozitiv), apoi apasă „Importă”. Rezultatele se adaugă la cele existente; nimic nu se șterge.</p>
+    <textarea id="impText" aria-label="Textul de importat" placeholder="Lipește aici textul care începe cu „Rezultate Carolina”…"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="impBtn" type="button">Importă</button></div>
+    <div id="impMsg"></div>
+  </div>
+  <div class="card">
+    <h2>Rutina săptămânală</h2>
+    <ol class="steps">
+      <li><b>Zilnic, Carolina:</b> 20–30 de minute din iconița de pe tabletă – o grilă la matematică, una la română și „Greșelile mele”; o dată la două zile, o fișă de formule sau de teorie.</li>
+      <li><b>Duminică:</b> pe tabletă, „📤 Exportă rezultatele” și copiază textul; în proiectul Carolinei lipește textul și scrie „Actualizează aplicația”.</li>
+      <li><b>Claude</b> pune rezultatele în aplicație (ca să nu se piardă nimic), adaugă itemi pe capitolele sub 70% și pe capitolul nou predat, în același link.</li>
+    </ol>
+    <p class="muted" style="margin:10px 0 0">Pe tabletă folosește doar iconița de pe ecran: linkul deschis din WhatsApp, din Safari și din iconiță are câte o memorie separată, iar modul privat nu păstrează nimic.</p>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="v-quiz" hidden>
+<style>
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.dots{display:flex;gap:5px;margin:0 0 16px}
+.dots span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots .ok{background:var(--ok)}.dots .bad{background:var(--red)}.dots .now{background:var(--ink)}
+.q{font-size:24px;line-height:1.4;margin:6px 0 18px;font-weight:700}
+.opts{display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--sheet);border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;min-height:64px;font-size:21px;width:100%}
+.opt .L{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);color:var(--soft)}.opt.wrong .txt{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt.wrong .L{border-color:var(--red);color:var(--red)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--redbg)}
+.pen{font-size:34px;line-height:1;color:var(--red);display:block;margin-bottom:4px}
+.pen.good{color:var(--ok)}
+.qnav{display:flex;gap:12px;margin-top:16px;align-items:center}
+.qnav .btn{flex:1}
+.res-score{font-size:64px;font-weight:700;line-height:1}
+.res-score small{font-size:26px;color:var(--soft);font-weight:400}
+.wl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.wl li{border-left:4px solid var(--red);padding:4px 0 4px 12px}
+.wl .ans{color:var(--red);font-size:26px}
+</style>
+<style>
+.tok{display:inline;border:0;background:transparent;font:inherit;color:inherit;padding:2px 3px;margin:0 1px;border-radius:6px;cursor:pointer;border-bottom:2px dotted var(--line);line-height:2}
+.tok.on{background:var(--bluebg);border-bottom-color:var(--blue)}
+.tok.okw{background:var(--okbg)}.tok.badw{background:var(--redbg)}
+.seltext{font-size:21px;line-height:2.1;margin:0 0 12px}
+.catbox{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.catbox button{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:17px;min-height:44px}
+.chips{display:grid;gap:6px;margin:10px 0}
+.chipx{display:flex;justify-content:space-between;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.chipx button{border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--red)}
+.pk{display:inline-flex;gap:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;vertical-align:middle;margin:2px}
+.pk button{border:0;background:var(--paper);padding:4px 10px;font:inherit;font-size:19px;cursor:pointer;min-height:40px}
+.pk button+button{border-left:2px solid var(--line)}
+.pk button.on{background:var(--ink);color:var(--sheet)}
+.pk.ok{border-color:var(--ok)}.pk.bad{border-color:var(--red)}
+.picktext{font-size:20px;line-height:2.2}
+.seg{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--paper)}
+.seg select{width:100%;margin-top:8px;font-size:18px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);padding:6px}
+.seg.ok{border-color:var(--ok)}.seg.bad{border-color:var(--red)}
+.crit label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:18px}
+.crit input{width:26px;height:26px;flex:none}
+.model{background:var(--okbg);border-radius:12px;padding:10px 14px;margin:10px 0}
+.ptag{float:right;font-weight:700;color:var(--amber)}
+</style>
+  <div id="quizBox"></div>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sheet);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:6px 2px;text-decoration:none;color:var(--soft);font-weight:700;font-size:17px;line-height:1.15;border-top:4px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-top-color:var(--red)}
+.tabs .badge{display:inline-block;min-width:24px;padding:0 6px;margin-left:4px;border-radius:12px;background:var(--red);color:#fff;font-size:17px;line-height:24px}
+@media (max-width:560px){.tabs a{font-size:17px}.tabs .lg{display:none}}
+</style>
+<nav class="tabs" aria-label="Secțiuni"><div class="in">
+  <a href="#azi" data-v="azi">Azi</a>
+  <a href="#formule" data-v="formule">Fișe</a>
+  <a href="#grila" data-v="grila">Grilă</a>
+  <a href="#capitole" data-v="capitole">Capi&shy;tole</a>
+  <a href="#greseli" data-v="greseli">Gre&shy;șeli<span class="badge" id="gBadge" hidden></span></a>
+  <a href="#parinte" data-v="parinte">Pări&shy;nte</a>
+</div></nav>
+
+<script src="formulas.js"></script>
+<script src="items.js"></script>
+<script src="rom_theory.js"></script>
+<script src="rom_items.js"></script>
+<script src="rom_lessons_a.js"></script>
+<script src="rom_lessons_b.js"></script>
+<script src="rom_lessons_c.js"></script>
+<script src="rom_items2.js"></script>
+<script src="rom_items3.js"></script>
+<script src="rom_exam.js"></script>
+<script src="rom_games.js"></script>
+<script src="rom_official.js"></script>
+<script src="seed.js"></script>
+<script>
+{
+/* ---------------- constante și chei de salvare (NU se redenumesc) ---------------- */
+const KEY = "carolina-mate-v1";          // cheia din memoria browserului (păstrată și după unirea cu româna)
+const DB_PATH = "students/carolina";
+const APP_VERSION = "2026-12-09b";
+const SIM = [2027,2,16], EN = [2027,5,22];
+const OFF = k => k < 3 ? [1,3,7][k] : 7 * (k - 1);   // 1, 3, 7, apoi săptămânal
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALLCH = [...CHAPTERS.map(c => ({...c, subj:"mate"})), ...CHAPTERS_R.map(c => ({...c, subj:"rom"}))];
+for (const it of ITEMS_R) { if (MOVE_R[it.id]) it.ch = MOVE_R[it.id]; else if (OLD_CH_R[it.ch]) it.ch = OLD_CH_R[it.ch]; }
+const EXIT = [...EXAMS_R, ...OFFICIAL_R].flatMap(e => e.items.map((i, k) => ({pos:k + 1, ...i, exam:e.id})));
+const ALLIT = [...ITEMS, ...ITEMS_R, ...ITEMS_R2, ...EXIT];
+const U = t => esc(t).replace(/«(.*?)»/g, "<u>$1</u>");
+const strip = h => String(h).replace(/<br>/g, " ").replace(/<[^>]+>/g, "");
+const ALLF = {...FORMULAS, ...THEORY_R};
+for (const c of CHAPTERS_R) if (LESSONS_R[c.id]) ALLF[c.id] = LESSONS_R[c.id].blocks.filter(b => b.t === "rule" || b.t === "trap").map(b => [b.h, strip(b.b), b.t === "trap" ? "capcană" : ""]);
+const FEEDBACK = typeof FEEDBACK_R !== "undefined" ? FEEDBACK_R : [];
+const byId = Object.fromEntries(ALLIT.map(i => [i.id, i]));
+const CH = Object.fromEntries(ALLCH.map(c => [c.id, c]));
+const SUBJ_NAME = {mate:"Matematică", rom:"Română"};
+const GRILA = {
+  mate:[{sub:1, t:"Subiectul I", d:"Calcule, fracții, procente, radicali, ecuații, probabilități"},
+        {sub:2, t:"Subiectul al II-lea", d:"Geometrie: unghiuri, triunghiuri, arii, cerc, corpuri"},
+        {sub:0, t:"Amestecat", d:"3 itemi din fiecare subiect"},
+        {sub:"z", t:"Test general – 25 de minute", d:"24 de itemi din toate tipurile, cu accent pe arii și cerc", n:24, min:25,
+         w:{calc:1, div:1, frac:2, prop:1, stat:1, rad:2, alg:2, ec:2, ung:1, tdr:2, arii:5, cerc:4}},
+        {sub:"S", t:"Formule simulare", d:"60 de întrebări: figuri, unghiuri, teoreme, trigonometrie, arii – le treci pe toate", all:"fsim", min:30},
+        {sub:"F", t:"Doar formule – fișa completă", d:"10 itemi din toate formulele de gimnaziu (93 de întrebări în total)", ch:"form"},
+        {sub:"f", t:"Recapitulare de formule", d:"15 itemi, cam 15 minute: formulele și calculele de bază", n:15, min:15},
+        {sub:"a", t:"Test amplu – formule și calcule rapide", d:"40 de itemi, 45–50 de minute, toate capitolele predate", n:40, min:50}],
+  rom: [{sec:"🌙 Seara asta · 30–45 de minute", sub:"M", t:"Simulare ca la examen", d:"8 itemi în ordinea de la examen (Subiectul I B), amestecați din variantele oficiale și din itemii grei · 32 de puncte · 25 min", mix:1, min:25},
+        {sub:"G", t:"Test general mare", d:"O simulare ca la examen + 16 itemi din toate capitolele, mai mulți din cele unde greșește · ~45 min", big:1, min:45},
+        {sub:"C", t:"Teste pe capitole, cu lecții", d:"17 capitole: lecția, testul de 10 itemi, jocul rapid", link:"capitole"},
+        ...OFFICIAL_R.map((e, k) => ({sec:k ? null : "📄 Variantele oficiale EN – Subiectul I B, cu baremul", sub:"O" + (k + 1), t:e.title, d:"Itemii de gramatică exact cum s-au dat · 32 de puncte · 25 min", off:e.id, min:25})),
+        ...EXAMS_R.map((e, k) => ({sec:k ? null : "🔥 Testele mele, mai grele decât examenul", sub:"B" + (k + 1), t:e.title, d:e.d + " · 32 de puncte · 30 min", exam:e.id, min:30})),
+        {sec:"🧩 Exersare pe părți", sub:1, t:"Fonetică, vocabular, ortografie", d:"Silabe, paronime, formarea cuvintelor, i/ii/iii, nicio, decât"},
+        {sub:2, t:"Morfologie", d:"Substantiv, pronume, adjectiv, numeral, verb, adverb"},
+        {sub:3, t:"Sintaxă", d:"Părți de propoziție, coordonare, subordonate"},
+        {sub:0, t:"Amestecat", d:"2 itemi din fiecare parte"},
+        {sub:"T", t:"Test general – toate capitolele", d:"20 de itemi medii și grei, din toate lecțiile de română", gen:20, min:30}]
+};
+const dayOf = t => { const d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const today = () => dayOf(Date.now());
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let SUBJ = "mate";
+try { SUBJ = localStorage.getItem("carolina-subj") === "rom" ? "rom" : "mate"; } catch (e) {}
+
+/* ---------------- starea ----------------
+   att: [timp_ms, idItem, 1/0, mod]   mod: g = grilă, c = capitol, r = greșelile mele,
+        h / hr = istoric adus din testele vechi (greșeală / recapitulare)
+   ses: [timp_ms, mod, cheie, n, corecte]
+   hist: teste vechi, pe capitole: {t, name, n, ok, by:{capitol:[n, corecte]}}
+   taught, taughtT, seen – ca înainte */
+const empty = () => ({v:1, att:[], ses:[], hist:[], ans:[], taught:{}, taughtT:0, seen:{}, upd:0, exp:0});
+function clean(s) {
+  const e = empty();
+  if (!s || typeof s !== "object") return e;
+  e.att = Array.isArray(s.att) ? s.att.filter(a => Array.isArray(a) && typeof a[0] === "number" && typeof a[1] === "string") : [];
+  e.ses = Array.isArray(s.ses) ? s.ses.filter(a => Array.isArray(a) && typeof a[0] === "number") : [];
+  e.hist = Array.isArray(s.hist) ? s.hist.filter(h => h && typeof h.t === "number" && h.by && typeof h.by === "object") : [];
+  e.ans = Array.isArray(s.ans) ? s.ans.filter(a => Array.isArray(a) && typeof a[0] === "number") : [];
+  e.taught = s.taught && typeof s.taught === "object" ? s.taught : {};
+  e.taughtT = +s.taughtT || 0; e.seen = s.seen && typeof s.seen === "object" ? s.seen : {}; e.upd = +s.upd || 0; e.exp = +s.exp || 0;
+  return e;
+}
+function merge(a, b) {
+  a = clean(a); b = clean(b);
+  const att = new Map(), ses = new Map(), hist = new Map(), ans = new Map();
+  for (const x of [...a.ans, ...b.ans]) ans.set(x[0] + "|" + x[1], x);
+  for (const x of [...a.att, ...b.att]) att.set(x[0] + "|" + x[1], x);
+  for (const x of [...a.ses, ...b.ses]) ses.set(x[0] + "|" + x[1] + "|" + x[2], x);
+  for (const x of [...a.hist, ...b.hist]) hist.set(x.t + "|" + x.name, x);
+  const seen = {...a.seen};
+  for (const k in b.seen) seen[k] = Math.max(seen[k] || 0, b.seen[k]);
+  const newer = b.taughtT > a.taughtT ? b : a;
+  return {v:1, att:[...att.values()].sort((x, y) => x[0] - y[0]), ses:[...ses.values()].sort((x, y) => x[0] - y[0]),
+          hist:[...hist.values()].sort((x, y) => x.t - y.t), ans:[...ans.values()].sort((x, y) => x[0] - y[0]),
+          taught:{...newer.taught}, taughtT:newer.taughtT, seen, upd:Math.max(a.upd, b.upd), exp:Math.max(a.exp, b.exp)};
+}
+const size = s => s.att.length + s.ses.length + s.hist.length;
+
+/* ---------------- salvarea dublă: baza de date + memoria browserului + SEED ---------------- */
+let S = empty(), DB = null, dbState = "pending", localOK = false;
+function readLocal() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function writeLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); localOK = localStorage.getItem(KEY) !== null; } catch (e) { localOK = false; }
+  return localOK;
+}
+(function testLocal() { try { localStorage.setItem(KEY + "-test", "1"); localOK = localStorage.getItem(KEY + "-test") === "1"; localStorage.removeItem(KEY + "-test"); } catch (e) { localOK = false; } })();
+S = merge(SEED || empty(), readLocal() || empty());
+
+let writing = false, again = false, lastDbOk = null;
+async function writeDb() {
+  if (!DB) return;
+  if (writing) { again = true; return; }
+  writing = true;
+  try { await DB.doc(DB_PATH).set(JSON.parse(JSON.stringify(S))); lastDbOk = true; }
+  catch (e) {
+    try { await new Promise(r => setTimeout(r, 700 + Math.random() * 600)); await DB.doc(DB_PATH).set(JSON.parse(JSON.stringify(S))); lastDbOk = true; }
+    catch (e2) { lastDbOk = false; }
+  }
+  writing = false;
+  if (again) { again = false; return writeDb(); }
+  chip();
+}
+function save() {
+  S.upd = Date.now();
+  writeLocal();
+  chip("wait");
+  if (DB) writeDb(); else chip();
+}
+function chip(state) {
+  const c = $("saveChip");
+  let cls = "", txt = "";
+  if (state === "wait" && DB) { cls = "wait"; txt = "Se salvează…"; }
+  else if (DB && lastDbOk !== false) { txt = "Salvat ✓"; }
+  else if (localOK) { cls = DB ? "warn" : ""; txt = "Salvat ✓ pe tabletă"; }
+  else if (dbState === "pending") { cls = "wait"; txt = "Se încarcă…"; }
+  else { cls = "bad"; txt = "Nu se salvează"; }
+  c.className = "saved " + cls; c.textContent = txt;
+  const qs = $("qSaved"); if (qs && Q && Q.res[Q.i]) { qs.className = "saved " + cls; qs.textContent = txt; qs.hidden = false; }
+  $("banner").hidden = !(dbState !== "pending" && !(DB && lastDbOk !== false) && !localOK);
+}
+async function connectDb() {
+  let db = null;
+  try { if (window.claude && window.claude.use) db = await window.claude.use("db"); } catch (e) { db = null; }
+  if (!db) { dbState = "none"; chip(); renderAll(); return; }
+  try {
+    const snap = await Promise.race([db.doc(DB_PATH).get(), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000))]);
+    const remote = snap.exists ? clean(snap.data()) : empty();
+    DB = db; dbState = "ok"; lastDbOk = true;
+    const before = size(remote);
+    S = merge(remote, S);
+    writeLocal();
+    if (size(S) !== before || !snap.exists) writeDb();
+  } catch (e) { dbState = "none"; }
+  chip(); renderAll();
+}
+
+/* ---------------- calcule din istoric ---------------- */
+function isTaught(ch) { return ch in S.taught ? !!S.taught[ch] : !CH[ch].sem2; }
+function derive() {
+  const M = {}, seenCnt = {}, last = {}, perCh = {};
+  let resolved = 0;
+  for (const h of S.hist) for (const ch0 in h.by) {
+    const ch = CH[ch0] ? ch0 : OLD_CH_R[ch0];
+    if (!ch || !CH[ch]) continue;
+    const [n, ok] = h.by[ch0];
+    const arr = (perCh[ch] = perCh[ch] || []);
+    for (let i = 0; i < n; i++) arr.push(i < ok ? 1 : 0);
+  }
+  for (const [t, id, ok, m] of S.att) {
+    const it = byId[id]; if (!it) continue;
+    seenCnt[id] = (seenCnt[id] || 0) + 1; last[id] = t;
+    if (m !== "h" && m !== "hr") (perCh[it.ch] = perCh[it.ch] || []).push(ok ? 1 : 0);
+    const d = dayOf(t);
+    if ((m === "r" || m === "hr") && M[id]) {
+      const x = M[id];
+      if (ok) { x.s++; if (x.s >= 2) { delete M[id]; resolved++; continue; } } else x.s = 0;
+      x.k++;
+    } else if (!ok && it.type !== "open") M[id] = {d0:d, k:0, s:0};
+  }
+  const stats = {};
+  for (const c of ALLCH) {
+    const arr = perCh[c.id] || [], l30 = arr.slice(-30);
+    const runs = S.ses.filter(s => s[1] === "c" && s[2] === c.id && s[3] >= 10 && s[4] / s[3] >= 0.8);
+    const days = new Set(runs.map(s => dayOf(s[0])));
+    stats[c.id] = {n:arr.length, pct:l30.length ? Math.round(100 * l30.reduce((a, b) => a + b, 0) / l30.length) : null,
+                   good:days.size, mastered:days.size >= 2, taught:isTaught(c.id)};
+  }
+  const td = today(), due = [], later = [];
+  for (const id in M) { const dd = M[id].d0 + OFF(M[id].k); (dd <= td ? due : later).push({id, dd}); }
+  later.sort((a, b) => a.dd - b.dd);
+  return {M, seenCnt, last, stats, due, later, resolved};
+}
+const weakOf = st => st.pct !== null && st.n >= 5 && st.pct < 70;
+const chOf = subj => ALLCH.filter(c => c.subj === subj);
+
+/* ---------------- alegerea itemilor ---------------- */
+function pickFromCh(ch, k, D, avoid) {
+  const pool = ALLIT.filter(i => i.ch === ch && !i.x && i.type !== "open" && !avoid.has(i.id));
+  return shuffle(pool).sort((a, b) => (D.seenCnt[a.id] || 0) - (D.seenCnt[b.id] || 0) || (D.last[a.id] || 0) - (D.last[b.id] || 0)).slice(0, k);
+}
+function pickGrila(subj, sub, D) {
+  const parts = [...new Set(chOf(subj).map(c => c.sub))].filter(p => p !== 9);
+  const want = sub ? [[sub, 6]] : parts.map((p, i) => [p, Math.floor(6 / parts.length) + (i < 6 % parts.length ? 1 : 0)]);
+  const out = [], avoid = new Set(Object.keys(D.M));
+  for (const [sb, k] of want) {
+    let chs = chOf(subj).filter(c => c.sub === sb && D.stats[c.id].taught).map(c => c.id);
+    if (!chs.length) chs = chOf(subj).filter(c => c.sub === sb).map(c => c.id);
+    const weak = shuffle(chs.filter(c => weakOf(D.stats[c]))).slice(0, 2);
+    const order = [...weak, ...shuffle(chs.filter(c => !weak.includes(c)))];
+    let i = 0, got = 0, guard = 0;
+    while (got < k && guard++ < 80) {
+      const ch = order[i++ % order.length];
+      const p = pickFromCh(ch, 1, D, new Set([...avoid, ...out.map(x => x.id)]));
+      if (p.length) { out.push(p[0]); got++; }
+    }
+  }
+  return out;
+}
+
+// Testul capitolului: de la simplu la greu (3 simple, 4 medii, 3 grele când există)
+function pickCapTest(ch, D) {
+  const pool = ALLIT.filter(i => i.ch === ch && !i.x);
+  const ord = a => shuffle(a).sort((x, y) => (D.seenCnt[x.id] || 0) - (D.seenCnt[y.id] || 0));
+  const by = d => ord(pool.filter(i => (i.d || 1) === d));
+  const out = [], want = [[1, 3], [2, 4], [3, 3]];
+  for (const [d, k] of want) out.push(...by(d).filter(i => i.type !== "open").slice(0, k));
+  const op = by(1).concat(by(2), by(3)).filter(i => i.type === "open");
+  if (op.length && out.length >= 9) out.splice(out.length - 1, 1, op[0]);
+  for (const i of ord(pool)) { if (out.length >= 10) break; if (!out.includes(i) && i.type !== "open") out.push(i); }
+  return out.sort((a, b) => (a.d || 1) - (b.d || 1));
+}
+function pickGeneral(n, D) {
+  const chs = chOf("rom").map(c => c.id), out = [];
+  const pools = Object.fromEntries(chs.map(c => [c, shuffle(ALLIT.filter(i => i.ch === c && !i.x && i.type !== "open" && (i.d || 1) >= 2))]));
+  let added = true;
+  while (out.length < n && added) { added = false; for (const c of shuffle(chs)) { if (out.length >= n) break; const it = pools[c].shift(); if (it) { out.push(it); added = true; } } }
+  return out;
+}
+// Simulare ca la examen: câte un item pentru fiecare poziție 1–8, cam jumătate din variantele oficiale
+function posOf(i) {
+  if (i.pos) return i.pos;
+  if (i.type === "sel") return 5; if (i.type === "open") return 6; if (i.type === "fraza") return 7; if (i.type === "pick") return 8;
+  if (/^fon/.test(i.ch)) return 1; if (i.ch === "rvoc") return 2 + (i.id.length % 3);
+  return 0;
+}
+function pickMixedSim(D) {
+  const seen = id => D.seenCnt[id] || 0, out = [];
+  const ord = a => shuffle(a).sort((x, y) => seen(x.id) - seen(y.id));
+  for (let p = 1; p <= 8; p++) {
+    const off = ord(EXIT.filter(i => i.pos === p && /^(en|sim)/.test(i.exam)));
+    const mine = ord([...EXIT.filter(i => i.pos === p && !/^(en|sim)/.test(i.exam)), ...ALLIT.filter(i => !i.x && CH[i.ch] && CH[i.ch].subj === "rom" && (i.d || 1) >= 2 && posOf(i) === p)]);
+    const pick = (Math.random() < 0.55 && off.length) || !mine.length ? off[0] : mine[0];
+    if (pick) out.push({...pick, p:p <= 4 ? 2 : 6, pos:p});
+  }
+  return out;
+}
+function pickWeakMix(n, D) {
+  const chs = chOf("rom").map(c => c.id).sort((a, b) => (D.stats[a].pct ?? 60) - (D.stats[b].pct ?? 60));
+  const pools = Object.fromEntries(chs.map(c => [c, shuffle(ALLIT.filter(i => i.ch === c && !i.x && i.type !== "open" && (i.d || 1) >= 2)).sort((x, y) => (D.seenCnt[x.id] || 0) - (D.seenCnt[y.id] || 0))]));
+  const out = []; let r = 0;
+  while (out.length < n && r < 6) { for (const c of chs.slice(0, r === 0 ? chs.length : Math.ceil(chs.length / 2))) { if (out.length >= n) break; const it = pools[c].shift(); if (it) out.push(it); } r++; }
+  return shuffle(out);
+}
+function pickRecap(n, D) {
+  let chs = chOf("mate").filter(c => D.stats[c.id].taught).map(c => c.id);
+  if (!chs.length) chs = chOf("mate").map(c => c.id);
+  const fq = {}, bq = {};
+  for (const ch of chs) {
+    const pool = shuffle(ALLIT.filter(i => i.ch === ch)).sort((a, b) => (D.seenCnt[a.id] || 0) - (D.seenCnt[b.id] || 0));
+    fq[ch] = pool.filter(i => i.f); bq[ch] = pool.filter(i => !i.f);
+  }
+  const out = [];
+  for (const src of [fq, bq]) {
+    let added = true;
+    while (out.length < n && added) {
+      added = false;
+      for (const ch of shuffle(chs)) { if (out.length >= n) break; const it = src[ch].shift(); if (it) { out.push(it); added = true; } }
+    }
+  }
+  const ord = Object.fromEntries(chs.map((c, i) => [c, i]));
+  return out.sort((a, b) => ord[a.ch] - ord[b.ch]);
+}
+
+function pickWeighted(w, D) {
+  const out = [];
+  for (const ch in w) out.push(...pickFromCh(ch, w[ch], D, new Set()));
+  const ord = Object.fromEntries(Object.keys(w).map((c, i) => [c, i]));
+  return out.sort((a, b) => ord[a.ch] - ord[b.ch]);
+}
+
+/* ---------------- motorul de întrebări ---------------- */
+let Q = null;
+function startQuiz(mode, key, title, list, back, min) {
+  if (!list.length) return;
+  Q = {mode, key, title, list:list.map(it => ({it, opts:it.type ? null : shuffle([it.a, ...it.w])})), i:0, res:[], back, min:min || 0, t0:Date.now(), exam:/^rom:(B|O|M|G)/.test(key)};
+  show("quiz"); renderQ(); window.scrollTo(0, 0);
+}
+function renderQ() {
+  const {list, i, res} = Q, cur = list[i], it = cur.it, c = CH[it.ch];
+  $("quizBox").innerHTML = `
+    <div class="qtop"><span class="pill">${esc(SUBJ_NAME[c.subj])} · ${esc(c.name)}</span><span class="muted">${i + 1} din ${list.length}${Q.min ? ` · ${Math.floor((Date.now() - Q.t0) / 60000)} din ${Q.min} min` : ""}</span></div>
+    <div class="dots">${list.map((_, k) => `<span class="${res[k] ? (res[k].ok ? "ok" : "bad") : (k === i ? "now" : "")}"></span>`).join("")}</div>
+    <div class="card margin">
+      <p class="muted" style="margin:0">${esc(Q.title)}</p>
+      ${Q.exam && it.p ? `<span class="ptag">${it.p} p</span>` : ""}${it.src ? `<div class="muted" style="font-size:15px;margin-bottom:4px">📄 ${esc(it.src)}</div>` : ""}<p class="q">${esc(it.q).replace(/«(.*?)»/g, "<u>$1</u>")}</p>
+      ${it.type ? `<div id="typedBox"></div>` : `<div class="opts">${cur.opts.map((o, k) => `<button class="opt" type="button" data-k="${k}"><span class="L">${"ABCD"[k]}</span><span class="txt">${U(o)}</span></button>`).join("")}</div>`}
+      <div id="fbBox"></div>
+      <div class="qnav"><button class="btn ghost small" type="button" id="qStop">Oprește</button><span class="saved" id="qSaved" hidden></span><button class="btn" type="button" id="qNext" hidden>Următorul</button></div>
+    </div>`;
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+  if (it.type) renderTyped(cur);
+  $("qStop").onclick = () => finishQuiz(true);
+  $("qNext").onclick = () => { if (Q.i < Q.list.length - 1) { Q.i++; renderQ(); window.scrollTo(0, 0); } else finishQuiz(false); };
+}
+function answer(k) {
+  const cur = Q.list[Q.i], it = cur.it, chosen = cur.opts[k], ok = chosen === it.a;
+  document.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (cur.opts[j] === it.a) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+  Q.res[Q.i] = {ok, it, chosen, pts:ok ? (it.p || 1) : 0, max:it.p || 1};
+  S.att.push([Date.now(), it.id, ok ? 1 : 0, Q.mode]);
+  save();
+  $("fbBox").innerHTML = ok
+    ? `<div class="fb ok"><span class="pen good hand">Corect!</span>${esc(it.e)}</div>`
+    : `<div class="fb bad"><span class="pen hand">${U(it.a)}</span>${esc(it.e)}</div>`;
+  const n = $("qNext"); n.hidden = false; n.textContent = Q.i === Q.list.length - 1 ? "Vezi rezultatul" : "Următorul"; n.focus({preventScroll:true});
+  const dots = document.querySelectorAll(".dots span"); dots[Q.i].className = ok ? "ok" : "bad";
+}
+/* ---- itemii cu alt format decât A–D ---- */
+const norm = w => w.toLowerCase().replace(/[^a-zăâîșțşţ]/g, "");
+function tokens(text) {
+  const out = [], cnt = {};
+  for (const m of text.matchAll(/([A-Za-zĂÂÎȘȚăâîșțŞŢşţ]+-?)|([^A-Za-zĂÂÎȘȚăâîșțŞŢşţ]+)/g)) {
+    if (m[1]) { const n = norm(m[1]); cnt[n] = (cnt[n] || 0) + 1; out.push({w:m[1], n, occ:cnt[n]}); } else out.push({sep:m[2]});
+  }
+  return out;
+}
+function doneTyped(ok, pts, max, chosen, extraHtml) {
+  const cur = Q.list[Q.i], it = cur.it;
+  Q.res[Q.i] = {ok, it, chosen, pts, max};
+  S.att.push([Date.now(), it.id, ok ? 1 : 0, Q.mode]); save();
+  $("fbBox").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><span class="pen hand${ok ? " good" : ""}">${ok ? "Corect!" : pts ? `${pts} din ${max} puncte` : "Mai încearcă data viitoare"}</span>${extraHtml || ""}${esc(it.e || "")}</div>`;
+  const n = $("qNext"); n.hidden = false; n.textContent = Q.i === Q.list.length - 1 ? "Vezi rezultatul" : "Următorul"; n.focus({preventScroll:true});
+  document.querySelectorAll(".dots span")[Q.i].className = ok ? "ok" : "bad";
+}
+function renderTyped(cur) {
+  const it = cur.it, box = $("typedBox"), max = it.p || 6;
+  if (it.type === "sel") {
+    const toks = tokens(it.text), picks = [];
+    let active = null;
+    const draw = () => {
+      box.innerHTML = `<p class="muted" style="margin:0 0 6px">Atinge un cuvânt, apoi alege felul. Ai nevoie de ${it.need} cuvinte${it.distinct ? ", cu feluri diferite" : ""}.</p>
+        <div class="seltext card" style="padding:12px 14px">${toks.map((t, k) => t.sep !== undefined ? esc(t.sep) : `<button type="button" class="tok${picks.some(p => p.k === k) || active === k ? " on" : ""}" data-k="${k}">${esc(t.w)}</button>`).join("")}</div>
+        ${active !== null ? `<div><b>Felul pentru „${esc(toks[active].w)}”:</b><div class="catbox">${it.cats.map((c, j) => `<button type="button" data-c="${j}">${esc(c)}</button>`).join("")}</div></div>` : ""}
+        <div class="chips">${picks.map((p, j) => `<div class="chipx"><span><b>${esc(toks[p.k].w)}</b> – ${esc(p.c)}</span><button type="button" data-x="${j}" aria-label="Șterge">×</button></div>`).join("")}</div>
+        <button class="btn" type="button" id="tyGo" ${picks.length === it.need ? "" : "disabled"}>Verifică</button>`;
+      box.querySelectorAll(".tok").forEach(b => b.onclick = () => { const k = +b.dataset.k; const ix = picks.findIndex(p => p.k === k); if (ix >= 0) picks.splice(ix, 1); else if (picks.length < it.need) active = k; draw(); });
+      box.querySelectorAll(".catbox button").forEach(b => b.onclick = () => { picks.push({k:active, c:it.cats[+b.dataset.c]}); active = null; draw(); });
+      box.querySelectorAll(".chipx button").forEach(b => b.onclick = () => { picks.splice(+b.dataset.x, 1); draw(); });
+      const go = $("tyGo"); if (go) go.onclick = grade;
+    };
+    const grade = () => {
+      let pts = 0; const used = new Set(), lines = [];
+      for (const p of picks) {
+        const t = toks[p.k], key = it.keys[t.n + "#" + t.occ] !== undefined ? it.keys[t.n + "#" + t.occ] : it.keys[t.n];
+        let g = 0, why = "";
+        if (key === undefined) why = "nu se potrivește cerinței";
+        else { g = 1; if (key === p.c && !(it.distinct && used.has(p.c))) { g = 2; used.add(p.c); } else why = key === p.c ? "același fel ca alt cuvânt – se punctează o singură dată" : `corect: ${key}`; }
+        pts += g; lines.push(`<li><b>${esc(t.w)}</b> – ${esc(p.c)} ${g === 2 ? "✓" : `✗ <span class="muted">(${esc(why)})</span>`}</li>`);
+      }
+      pts = Math.round(pts * max / (2 * it.need));
+      box.querySelectorAll("button").forEach(b => b.disabled = true);
+      doneTyped(pts === max, pts, max, picks.map(p => toks[p.k].w + " – " + p.c).join("; "), `<ul style="margin:0 0 8px;padding-left:20px">${lines.join("")}</ul>`);
+    };
+    draw();
+  } else if (it.type === "pick") {
+    const parts = [], re = /\{([^}]*)\}/g; let last = 0, m;
+    while ((m = re.exec(it.text))) { parts.push(it.text.slice(last, m.index)); const o = m[1].split("|"); parts.push({o:shuffle(o.map(x => ({t:x.replace("*", ""), ok:x.endsWith("*")}))), v:-1}); last = re.lastIndex; }
+    parts.push(it.text.slice(last));
+    const gaps = parts.filter(x => typeof x === "object");
+    box.innerHTML = `<p class="muted" style="margin:0 0 6px">Alege, în fiecare căsuță, forma corectă.</p><div class="picktext card" style="padding:12px 14px">${parts.map((x, k) => typeof x === "string" ? esc(x) : `<span class="pk" data-k="${k}">${x.o.map((o, j) => `<button type="button" data-j="${j}">${esc(o.t)}</button>`).join("")}</span>`).join("")}</div><button class="btn" type="button" id="tyGo" disabled>Verifică</button>`;
+    box.querySelectorAll(".pk").forEach(sp => sp.querySelectorAll("button").forEach(b => b.onclick = () => { parts[+sp.dataset.k].v = +b.dataset.j; sp.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("tyGo").disabled = gaps.some(g => g.v < 0); }));
+    $("tyGo").onclick = () => {
+      let good = 0;
+      box.querySelectorAll(".pk").forEach(sp => { const g = parts[+sp.dataset.k], ok = g.o[g.v].ok; if (ok) good++; sp.classList.add(ok ? "ok" : "bad"); if (!ok) sp.insertAdjacentHTML("afterend", ` <span class="hand" style="color:var(--red);font-size:24px">${esc(g.o.find(o => o.ok).t)}</span>`); });
+      box.querySelectorAll("button").forEach(b => b.disabled = true);
+      doneTyped(good === gaps.length, Q.exam ? Math.round(good * max / gaps.length) : good, Q.exam ? max : gaps.length, gaps.map(g => g.o[g.v].t).join("; "));
+    };
+  } else if (it.type === "fraza") {
+    box.innerHTML = `<p class="muted" style="margin:0 0 6px">${esc(it.hint || "Propozițiile sunt deja despărțite. Alege felul fiecăreia.")}</p>${it.segs.map((sg, k) => `<div class="seg" data-k="${k}">„${esc(sg[0])}”<select aria-label="Felul propoziției"><option value="">– alege –</option>${it.cats.map(c => `<option>${esc(c)}</option>`).join("")}</select></div>`).join("")}<button class="btn" type="button" id="tyGo" disabled>Verifică</button>`;
+    const sels = [...box.querySelectorAll("select")];
+    sels.forEach(x => x.onchange = () => $("tyGo").disabled = sels.some(y => !y.value));
+    $("tyGo").onclick = () => {
+      let good = 0;
+      box.querySelectorAll(".seg").forEach((d, k) => { const ok = sels[k].value === it.segs[k][1]; if (ok) good++; d.classList.add(ok ? "ok" : "bad"); if (!ok) d.insertAdjacentHTML("beforeend", `<div class="hand" style="color:var(--red);font-size:22px">${esc(it.segs[k][1])}</div>`); sels[k].disabled = true; });
+      $("tyGo").disabled = true;
+      doneTyped(good === it.segs.length, Math.round(good * max / it.segs.length), max, sels.map(x => x.value).join("; "));
+    };
+  } else if (it.type === "open") {
+    box.innerHTML = `<textarea id="tyTxt" placeholder="Scrie aici răspunsul tău…" aria-label="Răspunsul tău" style="width:100%;min-height:130px;font-size:19px;line-height:1.5;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)"></textarea><button class="btn" type="button" id="tyGo" disabled>Am terminat – arată modelul</button><div id="tyMore"></div>`;
+    const ta = $("tyTxt"); ta.oninput = () => $("tyGo").disabled = ta.value.trim().length < 5;
+    $("tyGo").onclick = () => {
+      ta.readOnly = true; $("tyGo").hidden = true;
+      $("tyMore").innerHTML = `<div class="model"><b>Model de răspuns:</b><br>${esc(it.model)}</div><p style="margin:6px 0"><b>Bifează ce ai respectat în răspunsul TĂU</b> (fii cinstită – tata vede răspunsul și îl corectează):</p><div class="crit">${it.crit.map((c, j) => `<label><input type="checkbox" data-j="${j}"> ${esc(c)}</label>`).join("")}</div><button class="btn" type="button" id="tyFin">Gata</button>`;
+      $("tyFin").onclick = () => {
+        const n = [...$("tyMore").querySelectorAll("input")].filter(x => x.checked).length;
+        $("tyMore").querySelectorAll("input,button").forEach(x => x.disabled = true);
+        S.ans.push([Date.now(), it.id, ta.value.trim(), n, it.crit.length]);
+        doneTyped(n === it.crit.length, Math.round(n * max / it.crit.length), max, ta.value.trim(), `<p style="margin:0 0 6px">Răspunsul tău ajunge la tata la următorul export, ca să ți-l corecteze.</p>`);
+      };
+    };
+  }
+}
+function finishQuiz(stopped) {
+  const done = Q.res.filter(Boolean), good = done.filter(r => r.ok).length, n = done.length;
+  if (n) { S.ses.push(Q.pts ? [Date.now(), Q.mode, Q.key, n, good, Q.pts[0], Q.pts[1]] : [Date.now(), Q.mode, Q.key, n, good]); save(); }
+  if (!n) { const b = Q.back; Q = null; show(b); renderAll(); return; }
+  const D = derive();
+  let extra = "";
+  if (Q.mode === "c") {
+    const st = D.stats[Q.key], pct = Math.round(100 * good / n);
+    extra = n < Q.list.length ? `<p class="muted">Antrenamentul s-a oprit înainte de final, deci nu contează pentru „stăpânit”.</p>`
+      : st.mastered ? `<p><span class="pill okp">Capitol stăpânit ✓</span></p>`
+      : pct >= 80 ? `<p>Reușită: ${pct}%. Mai ai nevoie de încă una, într-o altă zi, ca să stăpânești capitolul.</p>`
+      : `<p>Ai făcut ${pct}%. Pentru „stăpânit” ai nevoie de cel puțin 80%, de două ori, în zile diferite.</p>`;
+  }
+  if (n >= 12) {
+    const byCh = {};
+    for (const r of done) { const b = (byCh[r.it.ch] = byCh[r.it.ch] || [0, 0]); b[0]++; if (r.ok) b[1]++; }
+    const mins = Math.max(1, Math.round((Date.now() - Q.t0) / 60000));
+    extra += `<p class="muted" style="margin:10px 0 4px">Timp: ${mins} min${Q.min ? ` (ținta: ${Q.min} min)` : ""}</p><table><tbody>${Object.entries(byCh).map(([ch, [t, k]]) => `<tr><td>${esc(CH[ch].name)}</td><td class="n" style="color:${k === t ? "var(--ok)" : k / t < 0.7 ? "var(--red)" : "inherit"}">${k} / ${t}</td></tr>`).join("")}</tbody></table>`;
+  }
+  const wrong = done.filter(r => !r.ok);
+  if (Q.exam) {
+    const pts = done.reduce((a, r) => a + (r.pts || 0), 0), maxp = Q.list.reduce((a, c) => a + (c.it.p || 1), 0);
+    Q.pts = [pts, maxp];
+    extra = `<p style="font-size:24px;margin:10px 0 0"><b>${pts} din ${maxp} puncte</b>${maxp === 32 ? " la Subiectul I B" : ""}</p><p class="muted" style="margin:4px 0 0">La examen, partea B valorează 32 din 90 de puncte. Itemii scriși (6) primesc punctajul final după corectura tatălui.</p>` + extra;
+  }
+  const msg = good === n ? "Excelent – toate corecte!" : good / n >= 0.8 ? "Foarte bine!" : good / n >= 0.5 ? "Bine. Greșelile revin mâine la „Greșelile mele”." : "Mai exersează: greșelile revin mâine la „Greșelile mele”.";
+  $("quizBox").innerHTML = `
+    <h1>${esc(Q.title)}</h1>
+    <div class="card margin" style="margin-top:14px">
+      <div class="res-score">${good}<small> / ${n}</small></div>
+      <p style="margin:8px 0 0">${msg}</p>${extra}
+      ${wrong.length ? `<h3 style="margin-top:16px">De ținut minte</h3><ul class="wl">${wrong.map(r => r.it.type ? `<li><div>${U(r.it.q)}</div><div class="muted">${esc(r.it.e || r.it.model || "")}</div></li>` : `<li><div>${U(r.it.q)}</div><div><span class="muted" style="text-decoration:line-through">${U(r.chosen)}</span> &nbsp;<span class="ans hand">${U(r.it.a)}</span></div><div class="muted">${esc(r.it.e)}</div></li>`).join("")}</ul>` : ""}
+    </div>
+    <div class="row"><button class="btn" type="button" id="qAgain">${Q.mode === "r" ? "Înapoi la greșeli" : "Încă o dată"}</button><button class="btn ghost" type="button" id="qHome">Înapoi la Azi</button></div>`;
+  const q = Q; Q = null;
+  $("qAgain").onclick = () => {
+    if (q.mode === "g") { const [sj, sb] = q.key.includes(":") ? q.key.split(":") : ["mate", q.key]; startGrila(sj, /^\d+$/.test(sb) ? +sb : sb); }
+    else if (q.mode === "c") startCap(q.key);
+    else if (q.mode === "l") startCap(q.key);
+    else go("greseli");
+  };
+  $("qHome").onclick = () => go("azi");
+  window.scrollTo(0, 0);
+}
+function startGrila(subj, sub) {
+  const D = derive(), g = GRILA[subj].find(x => x.sub === sub);
+  if (g && g.all) return startQuiz("g", subj + ":" + sub, g.t, ALLIT.filter(i => i.ch === g.all), "grila", g.min);
+  if (g && g.ch) return startCap(g.ch);
+  if (g && g.exam) return startQuiz("g", subj + ":" + sub, g.t, EXIT.filter(i => i.exam === g.exam), "grila", g.min);
+  if (g && g.off) return startQuiz("g", subj + ":" + sub, "Varianta oficială: " + g.t, EXIT.filter(i => i.exam === g.off), "grila", g.min);
+  if (g && g.mix) return startQuiz("g", subj + ":" + sub, g.t, pickMixedSim(D), "grila", g.min);
+  if (g && g.big) return startQuiz("g", subj + ":" + sub, g.t, [...pickMixedSim(D), ...pickWeakMix(16, D)], "grila", g.min);
+  if (g && g.link) return go(g.link);
+  if (g && g.gen) return startQuiz("g", subj + ":" + sub, g.t, pickGeneral(g.gen, D), "grila", g.min);
+  if (g && g.w) return startQuiz("g", subj + ":" + sub, g.t, pickWeighted(g.w, D), "grila", g.min);
+  if (g && g.n) return startQuiz("g", subj + ":" + sub, g.t, pickRecap(g.n, D), "grila", g.min);
+  startQuiz("g", subj + ":" + sub, `Grilă ${SUBJ_NAME[subj].toLowerCase()} – ${g ? g.t : "amestecat"}`, pickGrila(subj, sub, D), "grila");
+}
+function startCap(ch) {
+  const D = derive();
+  startQuiz("c", ch, (CH[ch].subj === "rom" ? "Testul capitolului: " : "Antrenament: ") + CH[ch].name, CH[ch].subj === "rom" ? pickCapTest(ch, D) : pickFromCh(ch, 10, D, new Set()), "capitole");
+}
+function startGres() {
+  const D = derive();
+  startQuiz("r", "r", "Greșelile mele", shuffle(D.due.map(x => byId[x.id]).filter(Boolean)), "greseli");
+}
+
+/* ---------------- ecranele ---------------- */
+const VIEWS = ["azi", "formule", "grila", "capitole", "greseli", "parinte", "quiz", "lectie"];
+const WITH_SUBJ = ["formule", "grila", "capitole"];
+function show(v) {
+  VIEWS.forEach(x => $("v-" + x).hidden = x !== v);
+  const light = v === "lectie" || (v === "formule" && SUBJ === "rom");
+  if (light) document.documentElement.dataset.theme = "light"; else if (document.documentElement.dataset.theme === "light" && !document.documentElement.dataset.userTheme) delete document.documentElement.dataset.theme;
+  $("subjBar").hidden = !WITH_SUBJ.includes(v);
+  document.querySelectorAll("#subjBar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === SUBJ));
+  document.querySelectorAll(".tabs a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+function go(v) { if (location.hash === "#" + v) route(); else location.hash = v; }
+function route() {
+  Q = null;
+  let v = location.hash.slice(1);
+  if (v.startsWith("lectie-") && LESSONS_R[v.slice(7)]) { show("lectie"); renderLesson(v.slice(7)); window.scrollTo(0, 0); return; }
+  if (!VIEWS.includes(v) || v === "quiz" || v === "lectie") v = "azi";
+  show(v); renderAll(); window.scrollTo(0, 0);
+}
+function setSubj(s) {
+  SUBJ = s; try { localStorage.setItem("carolina-subj", s); } catch (e) {}
+  $("fsearch").value = "";
+  const v = location.hash.slice(1); show(WITH_SUBJ.includes(v) ? v : "azi"); renderAll();
+}
+const daysTo = ([y, m, d]) => Math.max(0, Math.round(Date.UTC(y, m, d) / 864e5) - today());
+const fmtDay = d => new Date(d * 864e5).toLocaleDateString("ro-RO", {timeZone:"UTC", weekday:"long", day:"numeric", month:"long"});
+const grilaDoneToday = (subj, td) => S.ses.some(s => s[1] === "g" && dayOf(s[0]) === td && (String(s[2]).includes(":") ? String(s[2]).startsWith(subj + ":") : subj === "mate"));
+
+function renderAzi(D) {
+  const td = today();
+  $("todayLine").textContent = new Date().toLocaleDateString("ro-RO", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  $("dSim").textContent = daysTo(SIM); $("dEn").textContent = daysTo(EN);
+  const rows = [];
+  for (const subj of ["mate", "rom"]) {
+    const done = grilaDoneToday(subj, td);
+    const parts = GRILA[subj].filter(g => typeof g.sub === "number" && g.sub);
+    const g = parts[new Date().getDate() % parts.length];
+    rows.push({done, t:`${SUBJ_NAME[subj]} – grila de azi, 6 itemi`, d:done ? "Făcută azi. Mai poți face una, dacă vrei." : g.t + ": " + g.d.toLowerCase(), go:"Începe", fn:() => startGrila(subj, g.sub)});
+  }
+  {
+    const evDone = S.ses.some(s => /^rom:(M|G|O\d+|B\d)$/.test(s[2]) && dayOf(s[0]) === td);
+    const lastEv = S.ses.filter(s => /^rom:(M|G)$/.test(s[2])).pop();
+    const nextG = lastEv && lastEv[2] === "rom:M";
+    const offDone = new Set(S.ses.filter(s => /^rom:O\d+$/.test(s[2])).map(s => s[2]));
+    const offNext = GRILA.rom.find(g => g.off && !offDone.has("rom:" + g.sub));
+    const ev = new Date().getDay() === 0 && offNext ? offNext : GRILA.rom.find(g => g.sub === (nextG ? "G" : "M"));
+    rows.push({done:evDone, t:"Română – testul de seară", d:evDone ? "Făcut azi ✓" : `${ev.off ? "Varianta oficială " + ev.t : ev.t} · ${ev.min} min`, go:"Începe", fn:() => startGrila("rom", ev.sub)});
+  }
+  rows.push({done:!D.due.length, t:"Greșelile mele", d:D.due.length ? `${D.due.length} ${D.due.length === 1 ? "item revine" : "itemi revin"} azi (matematică și română)` : (D.later.length ? `Nimic azi. Următorul: ${fmtDay(D.later[0].dd)}` : "Nicio greșeală de recapitulat"), go:D.due.length ? "Recapitulează" : "Vezi", fn:() => go("greseli")});
+  const lastSeen = Math.max(0, ...Object.values(S.seen));
+  const formDone = lastSeen && td - dayOf(lastSeen) < 2;
+  const fsubj = td % 2 ? "mate" : "rom";
+  const taught = chOf(fsubj).filter(c => D.stats[c.id].taught);
+  const weak = taught.filter(c => weakOf(D.stats[c.id]));
+  const sugg = weak[0] || taught.slice().sort((a, b) => (S.seen[a.id] || 0) - (S.seen[b.id] || 0))[0] || chOf(fsubj)[0];
+  if (fsubj === "rom" && LESSONS_R[sugg.id]) rows.push({done:formDone, t:"Lecția de română", d:formDone ? "Citită în ultimele două zile" : `Sugestie: ${sugg.name}`, go:"Deschide", fn:() => go("lectie-" + sugg.id)});
+  else rows.push({done:formDone, t:fsubj === "mate" ? "Fișa de formule" : "Fișa de teorie (română)", d:formDone ? "Citită în ultimele două zile" : `Sugestie: ${sugg.name}`, go:"Deschide", fn:() => { openFormula = sugg.id; SUBJ = fsubj; try { localStorage.setItem("carolina-subj", fsubj); } catch (e) {} go("formule"); }});
+  const lastExp = Math.max(S.exp || 0, typeof SEED_DATE === "string" ? Date.parse(SEED_DATE + "T12:00:00") : 0);
+  const newSince = S.att.some(a => a[0] > lastExp && a[3] !== "h" && a[3] !== "hr");
+  $("expRemind").hidden = DB !== null || !newSince || td - dayOf(lastExp) < 7;
+  const simDay = Math.round(Date.UTC(2026, 11, 8) / 864e5);
+  $("simBox").hidden = td > simDay;
+  if (td <= simDay) {
+    $("simTitle").textContent = td === simDay ? "Azi: simularea județeană la matematică" : td === simDay - 1 ? "Mâine: simularea județeană la matematică" : "Simularea județeană la matematică – 8 decembrie";
+    const doneF = S.ses.some(s => s[2] === "mate:f" && dayOf(s[0]) === td), doneA = S.ses.some(s => s[2] === "mate:a" && dayOf(s[0]) === td);
+    $("simF").textContent = (doneF ? "✓ " : "") + "Recapitulare scurtă de formule · 15 itemi, ~15 min";
+    $("simA").textContent = (doneA ? "✓ " : "") + "Test amplu · 40 de itemi, 45–50 min";
+    const doneZ = S.ses.some(s => s[2] === "mate:z" && dayOf(s[0]) === td);
+    $("simZ").textContent = (doneZ ? "✓ " : "") + "Test general de azi · 24 de itemi, 25 min (arii și cerc)";
+  }
+  $("plan").innerHTML = rows.map((r, k) => `<button class="task${r.done ? " done" : ""}" type="button" data-k="${k}"><span class="box">${r.done ? "✓" : ""}</span><span><b>${esc(r.t)}</b><span class="muted">${esc(r.d)}</span></span><span class="go">${esc(r.go)}</span></button>`).join("");
+  document.querySelectorAll("#plan .task").forEach(b => b.onclick = () => rows[+b.dataset.k].fn());
+  const wk = S.att.filter(a => a[3] !== "h" && a[3] !== "hr" && td - dayOf(a[0]) < 7), wkOk = wk.filter(a => a[2]).length;
+  const daysAct = new Set(wk.map(a => dayOf(a[0]))).size;
+  const mM = chOf("mate").filter(c => D.stats[c.id].mastered).length, mR = chOf("rom").filter(c => D.stats[c.id].mastered).length;
+  $("weekLine").textContent = (wk.length
+    ? `${wk.length} răspunsuri în ultimele 7 zile (${Math.round(100 * wkOk / wk.length)}% corecte), în ${daysAct} ${daysAct === 1 ? "zi" : "zile"}. `
+    : `Încă niciun exercițiu săptămâna aceasta. Începe cu grila de azi. `) + `Capitole stăpânite: matematică ${mM} din ${chOf("mate").length}, română ${mR} din ${chOf("rom").length}.`;
+}
+
+let openFormula = null;
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9²³√π ]/g, " ");
+function renderFormule(D) {
+  const isM = SUBJ === "mate";
+  $("fTitle").textContent = isM ? "Formule" : "Lecții – gramatică";
+  $("fLead").textContent = isM ? "Fișe scurte pe capitole, fiecare formulă cu un exemplu rezolvat. Caută după cuvânt: „arie”, „volum”, „Pitagora”."
+                               : "Lecțiile, în ordine, din clasele V–VIII. După fiecare lecție faci testul capitolului: de la simplu la greu. Caută o regulă: „diftong”, „supin”, „care”, „subordonata”.";
+  $("fsearch").placeholder = isM ? "Caută o formulă…" : "Caută o regulă…";
+  $("fTest").hidden = !isM;
+  const q = fold($("fsearch").value).trim();
+  const box = $("fresults");
+  if (!isM && !q) { renderLessonList(D, box); return; }
+  const chs = chOf(SUBJ);
+  if (q) {
+    const toks = q.split(/\s+/).filter(Boolean).map(t => t.length > 4 ? t.slice(0, t.length - 1) : t.length === 4 ? t.slice(0, 3) : t);
+    const hits = [];
+    for (const c of chs) for (const f of ALLF[c.id]) {
+      const hay = fold([f[0], f[1], f[2], f[3] || "", c.name].join(" "));
+      if (toks.every(t => hay.includes(t))) hits.push([c, f]);
+    }
+    box.innerHTML = hits.length
+      ? `<p class="muted">${hits.length} ${hits.length === 1 ? "rezultat" : "rezultate"}</p><div class="card">${hits.map(([c, f]) => fCard(f, c.name)).join("")}</div>`
+      : `<p class="muted">Niciun rezultat pentru „${esc($("fsearch").value)}”. Încearcă alt cuvânt.</p>`;
+    return;
+  }
+  let html = "", grp = "";
+  for (const c of chs) {
+    if (c.grp !== grp) { grp = c.grp; html += `<div class="grp">${esc(grp)}</div>`; }
+    const st = D.stats[c.id];
+    html += `<details class="ch" data-ch="${c.id}"${openFormula === c.id ? " open" : ""}><summary><span>${esc(c.name)} ${!st.taught ? `<span class="pill sem">semestrul II</span>` : ""}</span></summary><div class="fl">${ALLF[c.id].map(f => fCard(f)).join("")}</div></details>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("details.ch").forEach(d => d.addEventListener("toggle", () => { if (d.open) { S.seen[d.dataset.ch] = Date.now(); save(); } }));
+  if (openFormula) { const el = box.querySelector(`[data-ch="${openFormula}"]`); if (el) { S.seen[openFormula] = Date.now(); save(); setTimeout(() => el.scrollIntoView({block:"start"}), 50); } openFormula = null; }
+}
+function renderLessonList(D, box) {
+  let html = "", grp = "";
+  for (const c of chOf("rom")) {
+    if (c.grp !== grp) { if (grp) html += `</div>`; grp = c.grp; html += `<div class="grp">${esc(grp)}</div><div class="lessons">`; }
+    const st = D.stats[c.id], L = LESSONS_R[c.id], read = S.seen[c.id];
+    html += `<div class="lcard"><div><b style="font-size:19px">${esc(c.name)}</b><br><span class="muted">clasa ${esc(c.cls)} · ${read ? "lecție citită ✓" : L ? "lecție necitită" : "fișă scurtă (lecția completă vine curând)"}</span> ${stTag(st)}</div>${meter(st)}
+      <div class="row">${L ? `<button class="btn ghost" type="button" data-l="${c.id}">📖 Lecția</button>` : `<button class="btn ghost" type="button" data-f="${c.id}">📄 Fișa</button>`}<button class="btn" type="button" data-t="${c.id}">✏️ Testul capitolului</button></div></div>`;
+  }
+  box.innerHTML = html + `</div>`;
+  box.querySelectorAll("[data-l]").forEach(b => b.onclick = () => go("lectie-" + b.dataset.l));
+  box.querySelectorAll("[data-t]").forEach(b => b.onclick = () => startCap(b.dataset.t));
+  box.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    const c = CH[b.dataset.f]; S.seen[c.id] = Date.now(); save();
+    $("lessonBox").innerHTML = `<p><button class="btn ghost small" type="button" id="lBack">← Lecțiile</button></p><h1>${esc(c.name)}</h1><div class="card" style="margin-top:14px">${ALLF[c.id].map(f => fCard(f)).join("")}</div><button class="btn" type="button" id="lTest">✏️ Testul capitolului</button>`;
+    show("lectie"); window.scrollTo(0, 0);
+    $("lBack").onclick = () => go("formule"); $("lTest").onclick = () => startCap(c.id);
+  });
+}
+const LBL = {P1:"principală", P:"principală", CD:"subordonată completivă directă", CP:"subordonată completivă prepozițională", CI:"subordonată completivă indirectă", AT:"subordonată atributivă", SB:"subordonată subiectivă", PR:"subordonată predicativă", CT:"subordonată circumstanțială de timp", CL:"subordonată circumstanțială de loc", CM:"subordonată circumstanțială de mod"};
+function renderBlock(b, k) {
+  if (b.t === "p") return `<p>${b.h}</p>`;
+  if (b.t === "rule" || b.t === "trap") return `<div class="lb ${b.t}"><h3>${b.h}</h3><div>${b.b}</div></div>`;
+  if (b.t === "exam") return `<div class="lb exam"><h3>🎯 La examen</h3><div>${b.b}</div></div>`;
+  if (b.t === "dg") return `<div class="lb">${b.h}</div>`;
+  if (b.t === "tbl") return `<div class="lb scroll"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.t === "word") {
+    const nL = b.L.length, nS = b.L.reduce((a, l) => a + l[2], 0);
+    return `<div class="lb"><h3>„${esc(b.w)}”: câte litere, câte sunete?</h3><div class="wd hide" id="wd${k}">${b.L.map(l => `<div class="c"><span class="l">${esc(l[0])}</span><span class="s${l[2] ? "" : " z"}">${l[2] ? esc(l[1]) : esc(l[0])}</span></div>`).join("")}</div><button class="btn ghost small" type="button" data-wd="${k}">Arată sunetele</button><div class="hid" id="wdn${k}" hidden><b>${nL} litere, ${nS} sunete.</b> ${esc(b.note || "")}</div></div>`;
+  }
+  if (b.t === "frz") return `<div class="lb"><h3>Fraza, propoziție cu propoziție</h3><div class="frz">${b.props.map(pp => `<div class="pp${pp[1] ? "" : " no"}">${pp[1] ? `<b>${esc(pp[1])}</b>` : ""}${esc(pp[0])}${pp[1] ? `<div class="to">${esc(LBL[pp[1]] || pp[1])}${pp[2] >= 0 ? ` – depinde de: „${esc(b.props[pp[2]][0])}”` : ""}</div>` : `<div class="to">nu e propoziție (nu are verb la mod personal)</div>`}</div>`).join("")}</div>${b.note ? `<p class="muted" style="margin:8px 0 0">${esc(b.note)}</p>` : ""}</div>`;
+  if (b.t === "try") { const ord = shuffle(b.o.map((o, j) => j)); return `<div class="lb tryq" data-try="${k}"><h3>✋ Verifică-te</h3><p style="margin:0 0 6px">${esc(b.q)}</p>${ord.map(j => `<button class="o" type="button" data-j="${j}">${esc(b.o[j])}</button>`).join("")}<div class="hid" hidden></div></div>`; }
+  if (b.t === "rev") return `<div class="lb"><h3>🤔 Gândește, apoi verifică</h3><p style="margin:0 0 8px">${esc(b.q)}</p><button class="btn ghost small" type="button" data-rev="${k}">Arată răspunsul</button><div class="hid model" id="rev${k}" hidden>${esc(b.a)}</div></div>`;
+  return "";
+}
+const GRP_CLS = {"Fonetică":"L-fon", "Vocabular și ortografie":"L-voc", "Morfologie":"L-mor", "Sintaxă":"L-sin"};
+const GRP_IC = {"Fonetică":"🔤", "Vocabular și ortografie":"📚", "Morfologie":"🧩", "Sintaxă":"🔗"};
+const STEP_T = {learn:"💡 Regula", map:"🗺️ Pe scurt", example:"🔍 Exemple", trap:"⚠️ Capcană", exam:"🎯 La examen", check:"✋ Verifică-te"};
+function lessonSteps(L) {
+  const steps = []; let cur = null;
+  const kind = t => ({rule:"learn", trap:"trap", exam:"exam", tbl:"map", dg:"map", frz:"example", word:"example", try:"check", rev:"check", p:"learn"})[t];
+  for (let k = 0; k < L.blocks.length; k++) {
+    const b = L.blocks[k], kd = kind(b.t);
+    const join = cur && ((kd === "example" && cur.kind !== "check" && cur.kind !== "exam") || (kd === "check" && cur.kind === "check" && cur.ix.length < 2));
+    if (join) cur.ix.push(k); else { cur = {kind:kd, ix:[k]}; steps.push(cur); }
+  }
+  return steps;
+}
+function renderLesson(id, stepNo) {
+  const c = CH[id], L = LESSONS_R[id], D = derive(), st = D.stats[id];
+  S.seen[id] = Date.now(); save();
+  const all = chOf("rom"), ix = all.findIndex(x => x.id === id), next = all[ix + 1];
+  let onePage = false; try { onePage = localStorage.getItem("carolina-lesson-mode") === "page"; } catch (e) {}
+  const box = $("lessonBox");
+  $("v-lectie").className = GRP_CLS[c.grp] || "";
+  const steps = lessonSteps(L), N = steps.length;
+  const hero = `<div class="hero"><span class="ic">${GRP_IC[c.grp] || "📘"}</span><div class="tags"><span>${esc(c.grp)}</span><span>clasa ${esc(c.cls)}</span><span>${N} pași · ~${Math.max(8, Math.round(N * 1.5))} min</span></div><h1>${esc(c.name)}</h1><p>${esc(L.intro)}</p></div>`;
+  const goals = L.blocks.filter(b => b.t === "rule" || b.t === "trap").slice(0, 4).map(b => strip(b.h).replace(/^Situația \d+ · /, ""));
+  const wire = () => {
+    box.querySelectorAll("[data-wd]").forEach(b => b.onclick = () => { $("wd" + b.dataset.wd).classList.remove("hide"); $("wdn" + b.dataset.wd).hidden = false; b.hidden = true; });
+    box.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => { $("rev" + b.dataset.rev).hidden = false; b.hidden = true; b.closest(".lb").dataset.done = 1; upd(); });
+    box.querySelectorAll("[data-try]").forEach(d => { const bl = L.blocks[+d.dataset.try]; d.querySelectorAll(".o").forEach(o => o.onclick = () => {
+      d.querySelectorAll(".o").forEach(x => { x.disabled = true; if (+x.dataset.j === bl.a) x.classList.add("right"); });
+      const good = +o.dataset.j === bl.a; if (!good) o.classList.add("wrong");
+      d.dataset.done = 1; if (good) { LS.stars[d.dataset.try] = 1; }
+      const h = d.querySelector(".hid"); h.hidden = false; h.innerHTML = `<b>${good ? "Corect! ⭐ " : "Nu chiar. "}</b>${esc(bl.e)}`;
+      upd();
+    }); });
+  };
+  const LS = {stars:{}, i:0};
+  const nTry = L.blocks.filter(b => b.t === "try").length;
+  let upd = () => {};
+  const tail = `<div class="card margin"><h2>Gata cu lecția?</h2><p class="muted" style="margin:6px 0 12px">Testul capitolului are 10 itemi: 3 simpli, 4 medii, 3 grei (cu capcane). ${st.pct !== null ? `Până acum: ${st.pct}% corect.` : ""}</p><button class="btn" type="button" id="lTest">✏️ Testul capitolului</button>${next ? `<button class="btn ghost" type="button" id="lNext" style="margin-top:10px">Lecția următoare: ${esc(next.name)} →</button>` : ""}</div>`;
+  const wireTail = () => { $("lTest").onclick = () => startCap(id); if (next) $("lNext").onclick = () => go("lectie-" + next.id); };
+  const head = `<p style="display:flex;justify-content:space-between;align-items:center;margin:0"><button class="btn ghost small" type="button" id="lBack">← Lecțiile</button><button class="ls-mode" type="button" id="lMode">${onePage ? "Vezi pas cu pas" : "Toată lecția pe o pagină"}</button></p>`;
+  const wireHead = () => { $("lBack").onclick = () => { SUBJ = "rom"; go("formule"); }; $("lMode").onclick = () => { try { localStorage.setItem("carolina-lesson-mode", onePage ? "steps" : "page"); } catch (e) {} renderLesson(id); }; };
+  if (onePage) {
+    box.innerHTML = head + hero + steps.map((sp, k) => `<div class="step st-${sp.kind}"><div class="step-h">${STEP_T[sp.kind]}<span class="n">${k + 1}/${N}</span></div><div class="step-b">${sp.ix.map(i => renderBlock(L.blocks[i], i)).join("")}</div></div>`).join("") + tail;
+    wireHead(); wire(); wireTail(); return;
+  }
+  const draw = i => {
+    LS.i = i; window.scrollTo(0, 0);
+    const pct = Math.round(100 * i / (N + 1)), nStar = Object.keys(LS.stars).length;
+    const top = `<div class="ls-top"><div class="ls-bar"><i style="width:${pct}%"></i></div><div class="ls-meta"><span>${i === 0 ? "Start" : i > N ? "Final" : `Pasul ${i} din ${N}`}</span><span class="ls-stars">⭐ ${nStar} / ${nTry}</span></div></div>`;
+    const dots = `<div class="dots-l">${[...Array(N + 2)].map((_, k) => `<button type="button" aria-label="Pasul ${k}" data-go="${k}" class="${k === i ? "on" : k < i ? "done" : ""}"></button>`).join("")}</div>`;
+    let body = "";
+    if (i === 0) body = hero + `<div class="goals"><h3>La final vei ști:</h3><ul>${goals.map(g => `<li>${g}</li>`).join("")}</ul></div><p class="ls-hint">Câte un pas pe ecran. La pașii verzi răspunzi tu – fiecare răspuns corect îți aduce o ⭐.</p>`;
+    else if (i <= N) { const sp = steps[i - 1]; body = `<div class="step st-${sp.kind}"><div class="step-h">${STEP_T[sp.kind]}<span class="n">${i}/${N}</span></div><div class="step-b">${sp.ix.map(k => renderBlock(L.blocks[k], k)).join("")}</div></div>`; }
+    else body = `<div class="step fin"><div class="step-b"><div class="big">${nStar === nTry ? "🏆" : nStar >= nTry / 2 ? "🌟" : "💪"}</div><h2 style="margin:8px 0">Ai terminat lecția!</h2><p style="margin:0">⭐ ${nStar} din ${nTry} la „Verifică-te”.</p><div class="sum"><b>De ținut minte:</b><ul>${goals.map(g => `<li>${g}</li>`).join("")}</ul></div>${GAMES_R[id] ? `<button class="btn go" type="button" id="lGame" style="margin-top:6px">🎮 Joc rapid · 2 minute</button>` : ""}</div></div>` + tail;
+    const nav = i <= N ? `<div class="ls-nav"><button class="btn ghost" type="button" id="lPrev" ${i === 0 ? "disabled" : ""}>← Înapoi</button><button class="btn go" type="button" id="lGo">${i === 0 ? "Începem →" : i === N ? "Termină lecția →" : "Continuă →"}</button></div><p class="ls-hint" id="lWait" hidden>Răspunde mai întâi la întrebare 🙂</p>` : `<div class="ls-nav"><button class="btn ghost" type="button" id="lPrev">← Înapoi</button><button class="btn ghost" type="button" id="lAgain">Reia lecția</button></div>`;
+    box.innerHTML = head + top + body + nav + dots;
+    wireHead(); wire();
+    if (i > N) { wireTail(); $("lAgain").onclick = () => draw(0); if ($("lGame")) $("lGame").onclick = () => renderGame(id, () => draw(N + 1)); }
+    if ($("lPrev")) $("lPrev").onclick = () => draw(Math.max(0, i - 1));
+    box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => draw(+b.dataset.go));
+    upd = () => { const g = $("lGo"); if (!g) return; const need = [...box.querySelectorAll(".step [data-try]")].some(d => !d.dataset.done); g.disabled = need; $("lWait").hidden = !need; const m = box.querySelector(".ls-stars"); if (m) m.textContent = `⭐ ${Object.keys(LS.stars).length} / ${nTry}`; };
+    if ($("lGo")) $("lGo").onclick = () => draw(i + 1);
+    upd();
+  };
+  draw(stepNo || 0);
+}
+function renderGame(id, back) {
+  const G = GAMES_R[id], box = $("lessonBox"), key = "carolina-game-" + id;
+  let best = null; try { best = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+  const deck = [...shuffle(G.sort).map(x => ({k:"s", x})), ...shuffle(G.tf).map(x => ({k:"t", x}))];
+  const B = s => esc(s).replace(/«(.*?)»/g, "<b>$1</b>");
+  let i = 0, good = 0, streak = 0, bestStreak = 0, t0 = 0, tick = null, lock = false;
+  const fmt = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const top = () => `<div class="gm-top"><span>${i < G.sort.length ? "Runda 1 · Sortează" : "Runda 2 · Adevărat sau fals"} – ${i + 1}/${deck.length}</span><span id="gmT">⏱ ${fmt(Date.now() - t0)}</span></div><div class="ls-bar"><i style="width:${Math.round(100 * i / deck.length)}%"></i></div><div class="gm-top"><span>✅ ${good}</span><span class="gm-streak">${streak >= 2 ? "🔥 " + streak + " la rând" : ""}</span></div>`;
+  const intro = () => {
+    box.innerHTML = `<p><button class="btn ghost small" type="button" id="gBack">← Înapoi la lecție</button></p><div class="hero"><span class="ic">🎮</span><h1>Joc rapid</h1><p>Runda 1: pune fiecare cuvânt în coloana bună (${G.sort.length}). Runda 2: adevărat sau fals (${G.tf.length}). Contează și viteza!</p></div>${best ? `<div class="goals"><h3>Recordul tău</h3><p style="margin:0">${best.g} din ${deck.length} · ${fmt(best.ms)}</p></div>` : ""}<button class="btn go" type="button" id="gGo">Start!</button>`;
+    $("gBack").onclick = back; $("gGo").onclick = () => { t0 = Date.now(); tick = setInterval(() => { const e = $("gmT"); if (e) e.textContent = "⏱ " + fmt(Date.now() - t0); else clearInterval(tick); }, 500); card(); };
+  };
+  const answer = (ok, why) => {
+    if (lock) return; lock = true;
+    if (ok) { good++; streak++; bestStreak = Math.max(bestStreak, streak); } else streak = 0;
+    const c = box.querySelector(".gm-card"); c.classList.add(ok ? "ok" : "bad");
+    $("gmWhy").innerHTML = ok ? "✨ Corect!" : `<b style="color:#C0392B">Nu:</b> ${esc(why)}`;
+    setTimeout(() => { lock = false; i++; i < deck.length ? card() : end(); }, ok ? 650 : 1900);
+  };
+  const card = () => {
+    const d = deck[i];
+    if (d.k === "s") {
+      box.innerHTML = top() + `<div class="gm-card"><span>${B(d.x[0])}</span></div><div class="gm-bins">${G.bins.map((b, j) => `<button type="button" data-j="${j}">${esc(b)}</button>`).join("")}</div><div class="gm-why" id="gmWhy"></div>`;
+      box.querySelectorAll(".gm-bins button").forEach(b => b.onclick = () => { const ok = +b.dataset.j === d.x[1]; if (!ok) box.querySelectorAll(".gm-bins button")[d.x[1]].classList.add("hit"); answer(ok, "corect este „" + G.bins[d.x[1]] + "”."); });
+    } else {
+      box.innerHTML = top() + `<div class="gm-card" style="font-size:22px"><span>${B(d.x[0])}</span></div><div class="gm-tf"><button type="button" class="t" data-v="1">✔ Adevărat</button><button type="button" class="f" data-v="0">✘ Fals</button></div><div class="gm-why" id="gmWhy"></div>`;
+      box.querySelectorAll(".gm-tf button").forEach(b => b.onclick = () => answer(+b.dataset.v === d.x[1], (d.x[1] ? "este adevărat. " : "este fals. ") + (d.x[2] || "")));
+    }
+  };
+  const end = () => {
+    clearInterval(tick);
+    const ms = Date.now() - t0, rec = !best || good > best.g || (good === best.g && ms < best.ms);
+    if (rec) try { localStorage.setItem(key, JSON.stringify({g:good, ms})); } catch (e) {}
+    const pct = good / deck.length;
+    box.innerHTML = `<div class="step fin"><div class="step-b"><div class="big">${pct === 1 ? "🏆" : pct >= .8 ? "🌟" : pct >= .6 ? "👍" : "💪"}</div><h2 style="margin:8px 0">${good} din ${deck.length}</h2><p style="margin:0">Timp: ${fmt(ms)} · cea mai lungă serie: 🔥 ${bestStreak}</p>${rec ? `<p style="font-weight:800;color:#B7791F;font-size:20px">Record nou!</p>` : `<p class="muted">Recordul tău: ${best.g} din ${deck.length} · ${fmt(best.ms)}</p>`}</div></div>
+      <button class="btn go" type="button" id="gTest">✏️ Testul capitolului</button><div class="ls-nav" style="margin-top:10px"><button class="btn ghost" type="button" id="gBack">← Lecția</button><button class="btn ghost" type="button" id="gAgain">Joacă din nou</button></div>`;
+    $("gTest").onclick = () => startCap(id); $("gBack").onclick = back; $("gAgain").onclick = () => renderGame(id, back);
+  };
+  window.scrollTo(0, 0); intro();
+}
+const fCard = (f, chName) => `<div class="f${chName ? " hit" : ""}"><div class="t"${chName ? ` data-ch="${esc(chName)}"` : ""}>${esc(f[0])}</div><div class="fx">${esc(f[1])}</div><div class="ex">${esc(f[2])}</div></div>`;
+
+function renderGrila() {
+  $("gTitle").textContent = SUBJ === "rom" ? "Teste" : "Grilă rapidă";
+  $("gLead").textContent = SUBJ === "rom" ? "Oricând: simulări ca la examen, variantele oficiale, testele pe capitole și exersare. Seara, alege unul dintre primele două." : "6 itemi cu variante A–D. Fiecare se rezolvă în 1–2 minute; explicația apare după răspuns.";
+  const last = sub => { const x = S.ses.filter(s => s[2] === SUBJ + ":" + sub).pop(); return x ? ` · ultima dată: ${x[5] !== undefined ? x[5] + "/" + x[6] + " p" : x[4] + "/" + x[3]}, ${fmtDay(dayOf(x[0]))}` : ""; };
+  $("subjBtns").innerHTML = GRILA[SUBJ].map(g => (g.sec ? `<div class="grp" style="grid-column:1/-1;margin:14px 0 2px">${esc(g.sec)}</div>` : "") + `<button type="button" data-sub="${g.sub}"><b>${esc(g.t)}</b><span class="muted">${esc(g.d)}${last(g.sub)}</span></button>`).join("");
+  $("subjBtns").querySelectorAll("button").forEach(b => b.onclick = () => startGrila(SUBJ, /^\d+$/.test(b.dataset.sub) ? +b.dataset.sub : b.dataset.sub));
+}
+
+function stTag(st) {
+  if (!st.taught) return `<span class="pill sem">încă nepredat</span>`;
+  if (st.mastered) return `<span class="pill okp">stăpânit ✓</span>`;
+  if (weakOf(st)) return `<span class="pill weak">slab · sub 70%</span>`;
+  if (st.good === 1) return `<span class="pill">1 reușită din 2</span>`;
+  return st.n ? `<span class="pill">în lucru</span>` : `<span class="muted">neînceput</span>`;
+}
+function meter(st) {
+  const p = st.pct ?? 0, col = st.pct === null ? "var(--line)" : st.pct >= 80 ? "var(--ok)" : st.pct >= 70 ? "var(--blue)" : "var(--red)";
+  return `<div class="meter"><i style="width:${p}%;background:${col}"></i></div>`;
+}
+function renderCap(D) {
+  let html = "", grp = "";
+  for (const c of chOf(SUBJ)) {
+    if (c.grp !== grp) { if (grp) html += `</div>`; grp = c.grp; html += `<div class="grp">${esc(grp)}</div><div class="chl">`; }
+    const st = D.stats[c.id];
+    if (c.subj === "rom") { html += `<div class="lcard"><div><b style="font-size:19px">${esc(c.name)}</b> <span class="muted">${st.pct === null ? "" : "· " + st.pct + "%"}</span></div>${meter(st)}<div class="st" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${stTag(st)}<span class="muted">· clasa ${esc(c.cls)}</span></div><div class="row"><button class="btn ghost" type="button" data-les="${c.id}">📖 ${LESSONS_R[c.id] ? "Lecția" : "Fișa"}</button><button class="btn" type="button" data-ch="${c.id}">✏️ Testul</button></div></div>`; continue; }
+    html += `<button class="chb" type="button" data-ch="${c.id}"><b>${esc(c.name)}</b><span class="muted">${st.pct === null ? "–" : st.pct + "%"}</span>${meter(st)}<span class="st">${stTag(st)}<span class="muted">· clasa ${esc(c.cls)}</span></span></button>`;
+  }
+  $("chList").innerHTML = html + `</div>`;
+  $("chList").querySelectorAll("[data-ch]").forEach(b => b.onclick = () => startCap(b.dataset.ch));
+  $("chList").querySelectorAll("[data-les]").forEach(b => b.onclick = () => { if (LESSONS_R[b.dataset.les]) go("lectie-" + b.dataset.les); else { SUBJ = "rom"; openFormula = b.dataset.les; go("formule"); } });
+}
+
+function renderGres(D) {
+  const due = D.due, later = D.later;
+  const bySubj = s => due.filter(x => CH[byId[x.id].ch].subj === s).length;
+  let html = "";
+  if (due.length) {
+    html += `<div class="card margin"><h2>${due.length} ${due.length === 1 ? "item revine" : "itemi revin"} azi</h2><p class="muted" style="margin:6px 0 14px">Matematică: ${bySubj("mate")} · Română: ${bySubj("rom")}. Rezolvă-i din nou: răspunsul corect de două ori la rând scoate itemul din listă.</p><button class="btn" type="button" id="gStart">Recapitulează greșelile</button></div>`;
+  } else {
+    html += `<div class="card margin"><h2>Nimic de recapitulat azi</h2><p class="muted" style="margin:6px 0 0">${later.length ? "Greșelile tale revin în zilele de mai jos." : "Când greșești un item, el revine aici a doua zi."}</p></div>`;
+  }
+  if (later.length) {
+    const byDay = {};
+    for (const x of later) (byDay[x.dd] = byDay[x.dd] || []).push(x.id);
+    html += `<div class="card"><h3>Urmează</h3><ul style="margin:8px 0 0;padding-left:20px">${Object.entries(byDay).map(([d, ids]) => `<li><b>${esc(fmtDay(+d))}</b>: ${ids.length} ${ids.length === 1 ? "item" : "itemi"}</li>`).join("")}</ul></div>`;
+  }
+  html += `<p class="muted">Rezolvate definitiv până acum: ${D.resolved}.</p>`;
+  if (FEEDBACK.length) html += `<div class="card"><h2>✍️ Corecturi de la tata</h2><p class="muted" style="margin:6px 0 10px">Răspunsurile tale scrise, corectate după barem.</p>${FEEDBACK.slice().reverse().map(f => `<div class="f"><div class="t">${esc((byId[f.id] || {}).q || f.id)}</div><div class="muted">Ai scris: „${esc(f.text)}”</div><div class="fx">${f.pts} din ${f.max} puncte</div><div>${esc(f.note)}</div>${f.fix ? `<div class="model">Varianta corectă: ${esc(f.fix)}</div>` : ""}</div>`).join("")}</div>`;
+  $("gresBox").innerHTML = html;
+  if ($("gStart")) $("gStart").onclick = startGres;
+}
+
+function parRows(subj, D) {
+  return chOf(subj).map(c => {
+    const st = D.stats[c.id];
+    return `<tr><td>${esc(c.name)}<br><span class="muted">clasa ${esc(c.cls)}</span></td><td class="n">${st.pct === null ? "–" : st.pct + "%"}</td><td class="n">${st.n}</td><td>${stTag(st)}</td><td><button class="tog" type="button" data-ch="${c.id}" aria-pressed="${st.taught}" aria-label="Predat: ${esc(c.name)}"></button></td></tr>`;
+  }).join("");
+}
+function renderPar(D) {
+  const real = S.att.filter(a => a[3] !== "h" && a[3] !== "hr");
+  const tot = real.length, ok = real.filter(a => a[2]).length;
+  const dbOn = DB && lastDbOk !== false;
+  $("saveInfo").innerHTML = dbOn
+    ? `<div class="status"><b>Salvare în contul tău Claude: activă ✓</b><br>Progresul se salvează pe server, plus în memoria tabletei. Claude îl poate citi direct, fără export.</div>`
+    : localOK
+      ? `<div class="status"><b>Salvare pe tabletă: activă ✓</b><br>Progresul se salvează în memoria tabletei, la fiecare răspuns${dbState === "pending" ? " (se verifică…)" : ""}. O dată pe săptămână, „📤 Exportă rezultatele” de mai jos și trimite textul tatălui. Folosește mereu aceeași iconiță de pe ecran: din Safari sau din WhatsApp, memoria este alta.${S.exp ? ` Ultimul export: ${esc(new Date(S.exp).toLocaleDateString("ro-RO", {day:"numeric", month:"long"}))}.` : " Încă niciun export."}</div>`
+      : `<div class="status bad"><b>Progresul NU se salvează.</b><br>Nici contul, nici memoria browserului nu funcționează aici (de obicei: mod privat sau link deschis din altă aplicație). Deschide aplicația din iconița de pe ecran, cu contul tău conectat.</div>`;
+  const mM = chOf("mate").filter(c => D.stats[c.id].mastered).length, mR = chOf("rom").filter(c => D.stats[c.id].mastered).length;
+  const last = real.length ? new Date(real[real.length - 1][0]).toLocaleDateString("ro-RO", {day:"numeric", month:"long"}) : "–";
+  $("parSummary").textContent = (tot
+    ? `${tot} răspunsuri în aplicație, ${Math.round(100 * ok / tot)}% corecte. Ultimul exercițiu: ${last}. `
+    : `Încă niciun exercițiu în aplicație. `) + `Capitole stăpânite: matematică ${mM}/${chOf("mate").length}, română ${mR}/${chOf("rom").length}. Greșeli în recapitulare: ${Object.keys(D.M).length}.`;
+  const weak = ALLCH.filter(c => weakOf(D.stats[c.id]));
+  $("weakBox").innerHTML = weak.length
+    ? `<b>Capitole slabe (sub 70%):</b> ${weak.map(c => `<span class="pill weak">${esc(SUBJ_NAME[c.subj])}: ${esc(c.name)} · ${D.stats[c.id].pct}%</span>`).join(" ")}`
+    : `<span class="muted">Niciun capitol sub 70% (se calculează de la 5 răspunsuri în capitol).</span>`;
+  $("parTableM").innerHTML = parRows("mate", D);
+  $("parTableR").innerHTML = parRows("rom", D);
+  $("histBox").innerHTML = S.hist.length
+    ? `<b>Teste date înainte de aplicație:</b><ul style="margin:6px 0 0;padding-left:20px">${S.hist.map(h => `<li>${esc(new Date(h.t).toLocaleDateString("ro-RO", {day:"numeric", month:"long"}))} – ${esc(h.name)}: ${h.ok}/${h.n}</li>`).join("")}</ul>` : "";
+  document.querySelectorAll("#parTableM .tog, #parTableR .tog").forEach(b => b.onclick = () => {
+    const ch = b.dataset.ch; S.taught[ch] = !isTaught(ch); S.taughtT = Date.now(); save(); renderAll();
+  });
+}
+
+function renderAll() {
+  const D = derive();
+  const b = $("gBadge"); b.hidden = !D.due.length; b.textContent = D.due.length;
+  if (!$("v-azi").hidden) renderAzi(D);
+  if (!$("v-formule").hidden) renderFormule(D);
+  if (!$("v-grila").hidden) renderGrila();
+  if (!$("v-capitole").hidden) renderCap(D);
+  if (!$("v-greseli").hidden) renderGres(D);
+  if (!$("v-parinte").hidden) renderPar(D);
+}
+
+/* ---------------- export / import ---------------- */
+const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function gz(str) {
+  const u8 = new TextEncoder().encode(str);
+  if (typeof CompressionStream === "undefined") return "j" + b64(u8);
+  try { const cs = new Blob([u8]).stream().pipeThrough(new CompressionStream("gzip")); return "z" + b64(new Uint8Array(await new Response(cs).arrayBuffer())); }
+  catch (e) { return "j" + b64(u8); }
+}
+async function ungz(p) {
+  const kind = p[0], u8 = unb64(p.slice(1));
+  if (kind === "j") return new TextDecoder().decode(u8);
+  const ds = new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return await new Response(ds).text();
+}
+$("expBtn").onclick = async () => {
+  const D = derive(), td = today();
+  const real = S.att.filter(a => a[3] !== "h" && a[3] !== "hr");
+  const wk = real.filter(a => td - dayOf(a[0]) < 7);
+  const lines = [
+    `Rezultate Carolina – EN 2027 (matematică și română)`,
+    `Exportat: ${new Date().toLocaleString("ro-RO")} · versiunea aplicației ${APP_VERSION}`,
+    `Răspunsuri în aplicație: ${real.length} în total, ${wk.length} în ultimele 7 zile`,
+    `Greșeli în recapitulare: ${Object.keys(D.M).length} · rezolvate: ${D.resolved}`
+  ];
+  for (const subj of ["mate", "rom"]) {
+    const rows = chOf(subj).filter(c => D.stats[c.id].n).map(c => { const st = D.stats[c.id]; return `${c.name}: ${st.pct}% din ${st.n}${st.mastered ? " · stăpânit" : ""}${weakOf(st) ? " · SLAB" : ""}`; });
+    if (rows.length) lines.push("", SUBJ_NAME[subj] + ":", ...rows);
+  }
+  const lastE = Math.max(S.exp || 0, typeof SEED_DATE === "string" ? Date.parse(SEED_DATE + "T12:00:00") : 0);
+  const newAns = S.ans.filter(a => a[0] > lastE);
+  if (newAns.length) lines.push("", "Răspunsuri scrise de corectat:", ...newAns.map(a => `• ${(byId[a[1]] || {}).q || a[1]}\n  → ${a[2]} (autoevaluare ${a[3]}/${a[4]})`));
+  lines.push("", `COD (nu modifica):`, `CMATE1:` + await gz(JSON.stringify(S)));
+  $("expText").value = lines.join("\n");
+  $("expBox").hidden = false;
+  S.exp = Date.now(); save(); renderAll();
+};
+$("copyBtn").onclick = async () => {
+  const t = $("expText"); let ok = false;
+  try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) {}
+  if (!ok) { try { t.focus(); t.select(); ok = document.execCommand("copy"); } catch (e) {} }
+  $("copyBtn").textContent = ok ? "Copiat ✓" : "Selectează textul și copiază-l";
+  setTimeout(() => $("copyBtn").textContent = "Copiază textul", 2500);
+};
+$("impBtn").onclick = async () => {
+  const raw = $("impText").value, m = raw.match(/CMATE1:([jz][A-Za-z0-9+/=\s]+)/);
+  const msg = $("impMsg");
+  if (!m) { msg.innerHTML = `<div class="status bad">Nu găsesc codul în text. Lipește tot textul exportat, inclusiv linia care începe cu „CMATE1:”.</div>`; return; }
+  try {
+    const data = clean(JSON.parse(await ungz(m[1].replace(/\s+/g, ""))));
+    const before = S.att.length;
+    S = merge(S, data); save(); renderAll();
+    msg.innerHTML = `<div class="status">Importat ✓ – ${S.att.length - before} răspunsuri noi, ${S.att.length} în total.</div>`;
+    $("impText").value = "";
+  } catch (e) { msg.innerHTML = `<div class="status bad">Codul nu se poate citi. Verifică dacă textul a fost copiat complet.</div>`; }
+};
+
+/* ---------------- pornire ---------------- */
+$("fsearch").addEventListener("input", () => renderFormule(derive()));
+$("simF").onclick = () => startGrila("mate", "f");
+$("simA").onclick = () => startGrila("mate", "a");
+$("simZ").onclick = () => startGrila("mate", "z");
+const goSubj = (s, v) => { SUBJ = s; try { localStorage.setItem("carolina-subj", s); } catch (e) {} $("fsearch").value = ""; go(v); };
+$("tMate").onclick = () => goSubj("mate", "grila");
+$("tRom").onclick = () => goSubj("rom", "grila");
+$("tForm").onclick = () => goSubj("mate", "formule");
+$("tSim").onclick = () => startGrila("mate", "S");
+$("fTestBtn").onclick = () => startCap("form");
+document.querySelectorAll("#subjBar button").forEach(b => b.onclick = () => setSubj(b.dataset.s));
+window.addEventListener("hashchange", route);
+document.querySelectorAll(".tabs a").forEach(a => a.addEventListener("click", e => { if (location.hash === "#" + a.dataset.v) { e.preventDefault(); route(); } }));
+if (!localOK) writeLocal();
+chip(); route();
+connectDb();
+}
+</script>
+</body>
+</html>
