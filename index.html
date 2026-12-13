@@ -349,6 +349,19 @@ async function loadKid(id){
   const s=Object.assign(blank(),best?JSON.parse(JSON.stringify(best)):{}); mergeInto(s,c.filter(x=>x!==best)); if(!s.path) s.path={ro:0,mate:0,frac:0}; if(s.path.frac==null) s.path.frac=0; if(!s.writing) s.writing=[]; return s; }
 async function pickKid(k){ KID=k; ST=await loadKid(k.id); autoAdvance(); view='home'; render(); }
 function autoAdvance(){ for(const s of SUBJS){ while(true){ const st=PATHS[s][ST.path[s]]; if(st&&st.kind==='diag'&&ST.results.some(r=>r.id===st.id)) ST.path[s]++; else break; } } }
+const REZ_URL='https://script.google.com/macros/s/AKfycbwuY06ImlxQhiwfFptvgH8AHGWcaxR5FPoeLh0fx7mc0JGqKxuSQltKBm4800pNXJlQ/exec';
+function obGet(){try{return JSON.parse(localStorage.getItem('prep__outbox')||'[]');}catch(e){return [];}}
+function obSet(a){try{localStorage.setItem('prep__outbox',JSON.stringify(a.slice(-60)));}catch(e){}}
+let sending=false;
+async function flushOutbox(){ if(sending) return; const q=obGet(); if(!q.length) return; sending=true;
+  try{ while(true){ const a=obGet(); if(!a.length) break; const p=a[0];
+      await fetch(REZ_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+      const b=obGet(); b.shift(); obSet(b); } }catch(e){ /* fără internet: rămân în coadă, se trimit data viitoare */ }
+  sending=false; }
+async function queueResult(row){
+  try{ if(!KID||KID.id==='tati'||!ST) return; const code=await packState(ST);
+    const a=obGet(); a.push(Object.assign({kid:KID.name,date:today(),ro:ST.path.ro||0,mate:ST.path.mate||0,frac:ST.path.frac||0,code},row)); obSet(a); flushOutbox(); }catch(e){ console.warn(e); } }
+window.addEventListener('online',flushOutbox); setTimeout(flushOutbox,1500);
 async function save(){
   if(!KID) return; ST.saved=Date.now(); SAVEOK=lsSet(KID.id,ST)&&nRes(lsGet(KID.id))===nRes(ST); if(!db) return; if(saving){again=true;return;} saving=true;
   try{ if(ST.results.length>300) ST.results=ST.results.slice(-300); if(ST.weak.length>200) ST.weak=ST.weak.slice(-200); if(ST.writing.length>300) ST.writing=ST.writing.slice(-300);
@@ -407,7 +420,7 @@ function renderHome(){
   const wf=ST.weak.filter(isFracKey).length, wn=ST.weak.length-wf;
   if(wf) h+=`<div class="card" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1"><b>🍕 Greșelile mele – Fracții</b><br><span class="sub">${wf} exerciții de fracții de refăcut. Doar fracții.</span></div><button class="btn2" onclick="startWeak(true)">Repetă</button></div>`;
   if(wn) h+=`<div class="card" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1"><b>🔁 Greșelile mele – Română și Matematică</b><br><span class="sub">${wn} exerciții de refăcut. Bun de făcut la final, 5 minute.</span></div><button class="btn2" onclick="startWeak()">Repetă</button></div>`;
-  h+=`<p class="muted" style="text-align:center;font-size:13px">versiunea 8 – 9 dec. seara</p>`;
+  h+=`<p class="muted" style="text-align:center;font-size:13px">versiunea 9 – 13 dec.</p>`;
   app.innerHTML=h;
 }
 const stepId = st => st.kind==='mix'?'mix-'+st.id:st.id;
@@ -504,7 +517,7 @@ function endStep(){
   let CAL=null; if(st.kind==='eval'){ CAL=calif(r); passed=CAL.fin===3; const last=ST.results[ST.results.length-1]; if(last&&last.id==='feval') last.cal=CAL.L.map(x=>x[1]).join('')+':'+CAL.fin; }
   if(LP.extra) passed=false;
   if(st.kind==='today'){ passed=false; }
-  if(passed){ ST.path[s]=Math.min(ST.path[s]+1,PATHS[s].length); }
+  if(passed){ ST.path[s]=Math.min(ST.path[s]+1,PATHS[s].length); queueResult({title:'✅ A trecut: '+st.title,kind:'pas',ok:r.ok,n:r.n,wrong:[]}); }
   save();
   const pct=Math.round(100*((st.kind==='lesson'&&r.cn)?r.cok/r.cn:r.ok/r.n)); const need=r.cn?Math.ceil(PASS*r.cn):0;
   if(st.kind==='diag') msg='Mulțumesc! Acum știu ce lucrăm. Lecțiile tale încep data viitoare.';
@@ -606,7 +619,7 @@ function finish(){
   save();
   let review='';
   if(R.mode==='test') review=`<div class="card"><h3>Pe capitole</h3>${skillBars(skills)}</div><div class="card"><h3>Răspunsurile, cu explicații</h3><table class="res">${R.ans.map(a=>`<tr><td>${a.ok?'✅':'❌'}</td><td>${a.it.f?(fx(a.it.q)+(a.it.p?'<div class="pics">'+pics(esc(a.it.p))+'</div>':'')+(a.it.t==='paint'?'<div class="pics">'+shapeSVG(a.it.s.replace(/ 0( |$)/,' '+a.it.k+'$1'),false)+'</div>':'')+(a.it.e?'<div style="font-size:19px">'+fx(a.it.e.replace(/\?/g,'□'))+'</div>':'')+(a.it.t==='tap'?'<div>'+fx(a.it.s.replace(/[\[\]]/g,''))+'</div>':'')):esc(itemText(a.it)).slice(0,420)}<br><span class="muted">Răspunsul tău: ${a.it.f?fx(String(a.your)):esc(a.your)}</span>${a.ok?'':`<br><b>Corect: ${a.it.f?fx(correctText(a.it)):esc(correctText(a.it))}</b>`}<br><span style="color:#2b6b3a">${a.it.f?fx(a.it.expl):esc(a.it.expl)}</span></td></tr>`).join('')}</table></div>`;
-  const core=R.ans.filter(a=>!a.it.rev); const cb=R.onDone; const res={ok,n,skills,review,cok:core.filter(a=>a.ok).length,cn:core.length}; R=null; cb(res);
+  const core=R.ans.filter(a=>!a.it.rev); const cb=R.onDone; const res={ok,n,skills,review,cok:core.filter(a=>a.ok).length,cn:core.length}; const lastR=ST.results[ST.results.length-1]; R=null; cb(res); queueResult({title:lastR.title,kind:lastR.kind,ok:lastR.ok,n:lastR.n,wrong:(lastR.wrong||[]).slice(0,15)});
 }
 function skillBars(skills){return Object.entries(skills).map(([s,[o,n]])=>{const p=Math.round(100*o/n);const c=p>=85?'var(--ok)':p>=60?'#f59f00':'var(--bad)';return `<div class="skrow"><span class="nm">${esc(s)}</span><span class="bar"><i style="width:${p}%;background:${c}"></i></span><span class="v">${o}/${n}</span></div>`;}).join('');}
 
