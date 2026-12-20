@@ -1189,7 +1189,10 @@ M("fon2-10",2,"Nu conține niciun diftong cuvântul:","ghiozdan",["noapte","sear
 M("fon2-11",2,"Conțin diftong ambele cuvinte din seria (EN 2024):","„ceai”, „mângâiere”",["„ţineau”, „deveneau”","„petreceam”, „vrei”","„mileniilor”, „știau”"],"ceai (ai), mân-gâ-ie-re (ie). ţineau, deveneau au triftongul eau (nu diftong); în petreceam e nu se aude; mi-le-ni-i-lor are hiaturi.");
 M("fon2-12",3,"În „Mihai a scris o poezie pe care o citeau toți” sunt:","1 diftong, 1 triftong și 2 hiaturi",["2 diftongi, 1 triftong și 2 hiaturi","2 diftongi și 2 hiaturi","1 diftong, 1 triftong și 1 hiat"],"Mi-hai (diftong ai); po-e-zi-e (2 hiaturi); ci-teau (triftong eau); toți – i final șoptit, fără diftong.");
 M("fon2-13",1,"În cuvântul „soare”, litera o este:","semivocală",["vocală","consoană","nu se pronunță"],"soa-re: vocala silabei e a; o se rostește mai slab ⇒ semivocală.");
-M("fon2-14",2,"Câte silabe și câte vocale are „aerian”?","3 silabe, 3 vocale",["3 silabe, 4 vocale","2 silabe, 3 vocale","4 silabe, 4 vocale"],"a-e-rian: a, e, a sunt vocale; i din „rian” e semivocală (ia diftong).");
+M("fon2-14",2,"Câte silabe și câte vocale are „aerian”?","4 silabe, 4 vocale",["3 silabe, 3 vocale","3 silabe, 4 vocale","2 silabe, 3 vocale"],"a-e-ri-an (DOOM): a, e, i, a sunt vocale; a-e și i-a sunt hiaturi.");
+M("fon2-16",2,"Cuvântul „poezie” are:","4 silabe și 2 hiaturi",["3 silabe și un hiat","4 silabe și un hiat","3 silabe și un diftong"],"po-e-zi-e: o-e și i-e sunt hiaturi (vocalele sunt în silabe diferite).");
+M("fon2-17",2,"Conțin diftong ambele cuvinte din seria:","„soare”, „cuib”",["„poet”, „ceai”","„geam”, „ochi”","„aer”, „lupi”"],"soa-re (oa), cuib (ui). poet și aer au hiat; geam – e nu se aude; ochi, lupi – i final șoptit.");
+M("fon2-18",3,"Cuvântul „ceai” are:","4 litere și 3 sunete",["4 litere și 4 sunete","3 litere și 3 sunete","4 litere și 2 sunete"],"După c urmează e + vocală ⇒ e nu se aude: [ce]-a-i ⇒ 3 sunete; ai = diftong.");
 M("fon2-15",3,"Cuvântul „lupi” conține:","nici diftong, nici hiat",["un diftong","un hiat","un triftong"],"i final „șoptit” nu formează diftong; lupi = o silabă cu o singură vocală.");
 
 /* ---------- fon3: silabe și accent ---------- */
@@ -1399,6 +1402,8 @@ M("rsint-n06",2,"„Plăcerea de a citi nu trece.” Grupul „de a citi” are 
 M("rsint-n07",3,"„Cerul era senin și liniștit.” Predicatul este:","nominal, cu nume predicativ multiplu",["verbal","nominal, cu nume predicativ simplu","verbal, cu complement multiplu"],"era (copulativ) + senin și liniștit.");
 M("rsint-n08",3,"„Și-a adus aminte de bunici.” Predicatul este:","verbal, exprimat prin locuțiune verbală",["nominal","verbal, exprimat prin verb auxiliar","nu există predicat"],"a-și aduce aminte = locuțiune verbală.");
 M("rsint-n09",2,"„A ieșit din casă pentru a respira aer curat.” Grupul „pentru a respira” are funcția de:","circumstanțial de scop",["circumstanțial de cauză","complement prepozițional","atribut verbal"],"Cu ce scop a ieșit?");
+M("rsint-n20",2,"„Copiii sunt afară.” Cuvântul „afară” are funcția de:","circumstanțial de loc",["nume predicativ","atribut adverbial","subiect"],"„sunt” = se află (predicat verbal) ⇒ afară răspunde la „unde?”.");
+M("rsint-n21",2,"„Ion este harnic.” Cuvântul „harnic” are funcția de:","nume predicativ",["circumstanțial de mod","atribut adjectival","complement direct"],"„este” = copulativ (cum e Ion?) ⇒ harnic = nume predicativ. Compară: „Ion este acasă” ⇒ circumstanțial de loc.");
 X("rsint-n10",3,{type:"sel", q:"Selectează trei cuvinte cu funcții sintactice diferite și precizează funcția (EN 2026, var. 3, model).", text:"Bătrânul pescar i-a povestit ieri nepotului său întâmplarea de pe lac.", cats:["subiect","atribut adjectival","complement indirect","complement direct","circumstanțial de timp","atribut substantival prepozițional"], keys:{"pescar":"subiect","bătrânul":"atribut adjectival","i":"complement indirect","nepotului":"complement indirect","ieri":"circumstanțial de timp","întâmplarea":"complement direct","său":"atribut adjectival","lac":"atribut substantival prepozițional"}, need:3, distinct:true, e:"pescar – subiect; bătrânul / său – atribut adjectival; i- / nepotului – complement indirect; ieri – circ. de timp; întâmplarea – CD; (de pe) lac – atribut prepozițional."});
 X("rsint-n11",3,{type:"open", q:"Alcătuiește un enunț în care substantivul „mare” (întinderea de apă) să fie complement circumstanțial de loc, iar adverbul „aproape” să fie atribut.", crit:["„mare” răspunde la întrebarea unde? (la mare, lângă mare)","„aproape” stă după un substantiv: … de aproape","o singură propoziție, scriere corectă"], model:"Vecinii de aproape petrec vara la mare."});
 
@@ -1648,7 +1653,7 @@ const FEEDBACK_R = [];
 /* ---------------- constante și chei de salvare (NU se redenumesc) ---------------- */
 const KEY = "carolina-mate-v1";          // cheia din memoria browserului (păstrată și după unirea cu româna)
 const DB_PATH = "students/carolina";
-const APP_VERSION = "2026-12-13";
+const APP_VERSION = "2026-12-20";
 const SIM = [2027,2,16], EN = [2027,5,22];
 const OFF = k => k < 3 ? [1,3,7][k] : 7 * (k - 1);   // 1, 3, 7, apoi săptămânal
 const $ = id => document.getElementById(id);
